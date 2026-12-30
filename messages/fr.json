@@ -2,23 +2,23 @@
   "Metadata": {
     "home": {
       "title": "Analyse de peau gratuite à partir d'un selfie",
-      "description": "Un selfie à la lumière du jour devient seize lectures de la peau, une routine choisie selon les preuves par ingrédient et un verdict sur n'importe quel produit. Jamais classé par marque."
+      "description": "Un selfie à la lumière du jour donne seize lectures de la peau, une routine fondée sur les ingrédients et un verdict sur tout produit. Jamais classé par marque."
     },
     "howItWorks": {
       "title": "Comment fonctionne VISTASY",
-      "description": "Du selfie à la lumière du jour à une routine que vous pouvez suivre\u00a0: consentement, contrôle de qualité, seize lectures, preuves par ingrédient, vérification de produit et progrès."
+      "description": "Du selfie à la routine\u00a0: consentement, contrôle de qualité, seize lectures, preuves par ingrédient, vérification de produit et suivi des progrès."
     },
     "retailers": {
       "title": "Analyse de peau pour les enseignes",
-      "description": "Montrez à chaque client ce qui convient à sa peau, sur vos pages produit, sur une tablette en magasin ou par l'API. Commencez par un pilote, frais de plateforme offerts."
+      "description": "Montrez à chaque client ce qui convient à sa peau\u00a0: pages produit, tablette en magasin ou API. Commencez par un pilote, frais de plateforme offerts."
     },
     "pricing": {
       "title": "Tarifs",
-      "description": "L'aperçu de votre premier scan, la vérification de produits et le Perfume Finder sont gratuits. Premium, tout VISTASY, coûte 29,99 $ par mois, 74,99 $ pour 12 semaines ou 239 $ par an."
+      "description": "Aperçu du premier scan, vérification de produits et Perfume Finder gratuits. Premium\u00a0: 29,99\u00a0$ par mois, 74,99\u00a0$ pour 12 semaines ou 239\u00a0$ par an."
     },
     "contact": {
       "title": "Contact",
-      "description": "Demandez une invitation à l'avant-première de l'analyse de peau VISTASY, ou réservez un appel pilote de 30 minutes pour votre magasin. Vous pouvez aussi écrire à l'équipe."
+      "description": "Demandez une invitation à l'avant-première de l'analyse de peau VISTASY, ou réservez un appel pilote de 30 minutes pour votre magasin."
     },
     "yourData": {
       "title": "Vos données",
@@ -37,8 +37,8 @@
       "description": "Un remboursement intégral dans les 14 jours suivant votre premier paiement, et comment le demander."
     },
     "sample": {
-      "title": "Exemple complet de lecture de peau",
-      "description": "Les seize lectures de la peau tirées d'un selfie, avec des scores d'exemple, ce que chacune signifie, les ingrédients recherchés et une vérification de produit."
+      "title": "Exemple d'analyse de peau\u00a0: les seize lectures",
+      "description": "Un exemple complet d'analyse de peau\u00a0: seize lectures tirées d'un selfie, leurs scores, ce qu'elles signifient et les ingrédients recherchés."
     }
   },
   "NavBar": {
@@ -95,7 +95,7 @@
       "lede": "Un selfie à la lumière du jour vous donne seize lectures de la peau, une routine choisie selon les preuves par ingrédient, et un verdict sur n'importe quel produit avant de l'acheter. Jamais classé par marque.",
       "side": {
         "title": "Jamais classé par marque.",
-        "text": "Un selfie à la lumière du jour devient seize lectures de votre peau. Gratuit : votre résultat global, vos trois préoccupations principales et la vérification de produit. Premium : chaque lecture et votre routine complète."
+        "text": "Un selfie à la lumière du jour devient seize lectures de votre peau. Gratuit\u00a0: votre résultat global, vos trois préoccupations principales et la vérification de produit. Premium\u00a0: chaque lecture et votre routine complète."
       },
       "note": "Commencez gratuitement, sans période d'essai : votre résultat global et vos trois préoccupations principales. Votre photo peut être supprimée dès qu'elle est analysée.",
       "eyebrow": "Avant-première sur invitation",
@@ -816,13 +816,13 @@
   },
   "SamplePage": {
     "title": "Une lecture, en entier.",
-    "lede": "Toutes les lectures tirées d'un seul selfie, avec des scores d'exemple. Les trois premières sont gratuites. Premium ouvre les autres.",
+    "lede": "Toutes les lectures d'une analyse de peau VISTASY, à partir d'un seul selfie, avec des scores d'exemple. Les trois premières sont gratuites. Premium ouvre les autres.",
     "sample": "Scores d'exemple",
     "free": "Gratuit",
     "premium": "Premium",
     "top": "Les trois premières",
     "rest": "Les treize autres",
-    "uses": "Ingrédients recherchés",
+    "uses": "Ingrédients recherchés\u00a0:",
     "reads": "Trois lectures\u00a0: {lo} à {hi}",
     "unread": "Sans score",
     "unreadText": "Cette photo ne le montre pas assez clairement\u00a0: nous le disons au lieu de deviner.",

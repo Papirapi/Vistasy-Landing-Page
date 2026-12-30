@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { APP_URL, CONTACT_EMAIL, SITE_URL as SITE } from "@/constants/navbar-items-list";
+import catalog from "@/constants/paddle-catalog.json";
 
 // schema.org structured data, rendered on the server (no "use client").
 // Organization and WebSite belong on the home page (or once in the layout); FaqJsonLd goes next to
@@ -71,10 +72,11 @@ export async function WebSiteJsonLd({ locale }: { locale: string }) {
   );
 }
 
-// "4.99 €", "4,99 €", "39 €" -> 4.99, 4.99, 39; anything else (a range, "On request") -> undefined
-function euros(s: string): number | undefined {
-  const m = s.replace(/ /g, " ").match(/^(\d+)(?:[.,](\d{1,2}))?\s*€$/);
-  return m ? Number(`${m[1]}.${m[2] ?? "0"}`) : undefined;
+// "$29.99", "29,99 $", "$0" -> 29.99, 29.99, 0; anything else (a range, "On request") -> undefined.
+// Paddle sells Premium in one currency (constants/paddle-catalog.json); check:prices holds the copy to it.
+function dollars(s: string): number | undefined {
+  const m = s.replace(/[\s\u00a0\u202f]/g, "").match(/^\$?(\d+)(?:[.,](\d{1,2}))?\$?$/);
+  return m && s.includes("$") ? Number(`${m[1]}.${m[2] ?? "0"}`) : undefined;
 }
 
 // The product itself, with its free and paid offers read from the same copy the pricing page shows, so the
@@ -90,15 +92,17 @@ export async function AppJsonLd({ locale }: { locale: string }) {
           "@type": "Offer",
           name,
           price: price.toFixed(2),
-          priceCurrency: "EUR",
+          priceCurrency: catalog.currency,
           url: `${SITE}/${locale}/pricing`,
-          ...(unit ? { priceSpecification: { "@type": "UnitPriceSpecification", price: price.toFixed(2), priceCurrency: "EUR", unitCode: unit, referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: unit } } } : {}),
+          ...(unit ? { priceSpecification: { "@type": "UnitPriceSpecification", price: price.toFixed(2), priceCurrency: catalog.currency, unitCode: unit, referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: unit } } } : {}),
         };
   const offers = [
-    offer(p("people.free.name"), euros(p("people.free.price"))),
-    offer(`${p("people.premium.name")} · ${home("hero.cards.monthly")}`, euros(p("people.premium.priceMonthly")), "MON"),
-    offer(`${p("people.premium.name")} · ${home("hero.cards.yearly")}`, euros(home("hero.cards.yearPrice")), "ANN"),
+    offer(p("people.free.name"), dollars(p("people.free.price"))),
+    offer(`${p("people.premium.name")} · ${home("hero.cards.monthly")}`, dollars(p("people.premium.priceMonthly")), "MON"),
+    offer(`${p("people.premium.name")} · ${home("hero.cards.yearly")}`, dollars(home("hero.cards.yearPrice")), "ANN"),
   ].filter(Boolean);
+  // fail the build rather than ship markup without prices (it went empty unnoticed when the site moved to dollars)
+  if (offers.length < 3) throw new Error("AppJsonLd: a Premium or Free price in messages/*.json is not in a form dollars() reads");
   return (
     <JsonLd
       data={{

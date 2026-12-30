@@ -70,7 +70,7 @@ export default async function SampleRead({ params }: Params) {
         <p className="mt-2 text-small text-ink-3">{t("unreadText")}</p>
       ) : (
         <p className="mt-2 text-small text-ink-3">
-          {t("uses")}: <span className="text-ink">{t(`readings.${r.key}.uses`)}</span>
+          {t("uses")} <span className="text-ink">{t(`readings.${r.key}.uses`)}</span>
         </p>
       )}
     </li>
@@ -92,10 +92,10 @@ export default async function SampleRead({ params }: Params) {
           <div data-scrolly="" className="sr mt-10 md:mt-14 lg:grid lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:items-start lg:gap-14 xl:gap-20">
             <div className="scrolly-visual sr-visual">
               <div className="sr-card s3">
-                <div className="sr-photo" role="img" aria-label={t("photoAlt")}>
+                <div className="sr-photo">
                   <span className="cam-backdrop" />
                   <span className="sr-img">
-                    <Image src="/hero-section/young-woman-taking-selfie.webp" alt="" fill priority quality={90} sizes="(min-width: 1024px) 1000px, 380px" />
+                    <Image src="/hero-section/young-woman-taking-selfie.webp" alt={t("photoAlt")} fill priority fetchPriority="high" quality={90} sizes="(min-width: 1024px) 1000px, 380px" />
                   </span>
                   <span className="sr-mark" />
                   <span className="sr-mark b" />

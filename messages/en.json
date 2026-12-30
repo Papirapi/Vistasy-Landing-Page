@@ -14,7 +14,7 @@
     },
     "pricing": {
       "title": "Pricing",
-      "description": "Your first scan's overview, the product check and the Perfume Finder are free. Premium, everything VISTASY does, is $29.99 a month, $74.99 for 12 weeks or $239 a year."
+      "description": "Your first scan's overview, the product check and the Perfume Finder are free. Premium is $29.99 a month, $74.99 for 12 weeks or $239 a year."
     },
     "contact": {
       "title": "Contact",
@@ -37,8 +37,8 @@
       "description": "A full refund within 14 days of your first payment, and how to ask for it."
     },
     "sample": {
-      "title": "A full sample skin read",
-      "description": "All sixteen skin readings from one selfie, with sample scores, what each one means, the ingredients we look for and a product check."
+      "title": "Sample skin analysis: all sixteen readings",
+      "description": "A full sample skin analysis from one selfie: all sixteen readings with scores, what each one means, the ingredients we look for and a product check."
     }
   },
   "NavBar": {
@@ -816,13 +816,13 @@
   },
   "SamplePage": {
     "title": "One read, in full.",
-    "lede": "Every reading one selfie gives you, with sample scores. The top three are free. Premium opens the rest.",
+    "lede": "Every reading in a VISTASY skin analysis, from one selfie, with sample scores. The top three are free. Premium opens the rest.",
     "sample": "Sample scores",
     "free": "Free",
     "premium": "Premium",
     "top": "The top three",
     "rest": "The other thirteen",
-    "uses": "Ingredients we look for",
+    "uses": "Ingredients we look for:",
     "reads": "Three reads: {lo} to {hi}",
     "unread": "Not scored",
     "unreadText": "This photo does not show it clearly enough, so we say so instead of guessing.",
