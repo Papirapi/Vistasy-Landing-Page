@@ -22,7 +22,7 @@ const data = Spline_Sans_Mono({ subsets: ["latin", "latin-ext"], variable: "--fo
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  // the tab reads VISTASY first on every page; the home tab is the name alone (lib/meta.ts)
+  // the tab reads VISTASY first on every page; the home title is set whole in lib/meta.ts
   title: { default: "VISTASY", template: "VISTASY · %s" },
   applicationName: "VISTASY",
   authors: [{ name: "VISTASY", url: SITE_URL }],

@@ -49,18 +49,15 @@ export function DynamicIsland({ views, view = "idle", bounce = {}, className, is
         transition={shouldReduceMotion ? { duration: 0 } : { bounce: springBounce, duration: 0.25, type: "spring" as const }}
       >
         <m.div
-          animate={
-            shouldReduceMotion
-              ? { opacity: 1, scale: 1 }
-              : {
-                  filter: "blur(0px)",
-                  opacity: 1,
-                  originX: 0.5,
-                  originY: 0.5,
-                  scale: 1,
-                  transition: { delay: 0.05 },
-                }
-          }
+          // the same end state either way, so the server's markup matches under reduced motion; only the time differs
+          animate={{
+            filter: "blur(0px)",
+            opacity: 1,
+            originX: 0.5,
+            originY: 0.5,
+            scale: 1,
+            transition: shouldReduceMotion ? { duration: 0 } : { delay: 0.05 },
+          }}
           initial={
             shouldReduceMotion || !mounted.current
               ? false

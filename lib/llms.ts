@@ -14,6 +14,7 @@ const md = en.Metadata;
 const PAGES: [string, string, string][] = [
   ["Home", "/home", md.home.description],
   ["How it works", "/how-it-works", md.howItWorks.description],
+  ["A full sample read", "/sample-read", md.sample.description],
   ["For retailers", "/retailers", md.retailers.description],
   ["Pricing", "/pricing", md.pricing.description],
   ["Your data", "/your-data", md.yourData.description],
@@ -80,6 +81,10 @@ export function llmsFullTxt(): string {
     plain(h.lede),
     "",
     ...steps,
+    "",
+    "## The sixteen readings",
+    "",
+    ...Object.values(en.SamplePage.readings).map((r) => `- ${r.name}: ${plain(r.what)} Ingredients looked for: ${r.uses}.`),
     "",
     "## Pricing",
     "",

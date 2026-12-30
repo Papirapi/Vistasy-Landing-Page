@@ -1,0 +1,9 @@
+{
+  "_readme": "The retail plans' numbers, for the cost estimate on the pricing page (components/pricing/retail-estimate.tsx). They must match the prices written in PricingPage.retailers.{starter,growth}; `pnpm check:prices` fails if they do not. Euros a month; scans a month.",
+  "currency": "EUR",
+  "max": 20000,
+  "plans": [
+    { "key": "starter", "monthly": 290, "included": 1000, "extra": 0.25 },
+    { "key": "growth", "monthly": 990, "included": 5000, "extra": 0.18 }
+  ]
+}

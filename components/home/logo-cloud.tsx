@@ -13,7 +13,7 @@ const LOGOS = [
 // The partner marks on a slow marquee (Magic UI marquee anatomy); still and centred under reduced motion.
 export default function LogoCloud({ title }: { title: string }) {
   return (
-    <div className="flex flex-col items-center gap-8">
+    <div className="flex flex-col gap-5">
       <p className="text-micro font-medium text-ink-3">{title}</p>
       <Marquee className="w-full">
         {LOGOS.map((l) => (

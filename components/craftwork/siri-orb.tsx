@@ -180,7 +180,9 @@ export function SiriOrb({ size = "192px", className, colors, animationDuration =
   const reactiveBlur = useTransform(amplitudeValue, (level) => `${blurAmount * (1 - level * reactivity * AMPLITUDE_BLUR_FALLOFF)}px`);
   const reactiveScale = useTransform(amplitudeValue, (level) => stateMotion.scale + level * reactivity * AMPLITUDE_SCALE_GAIN);
 
-  const loopDuration = shouldReduceMotion ? animationDuration : animationDuration / stateMotion.speed;
+  // (VISTASY: off screen only; under reduced motion CSS stops the loop, and a different value here would not match the
+  // server markup)
+  const loopDuration = offscreen ? animationDuration : animationDuration / stateMotion.speed;
   const rim = Math.max(sizeValue * RIM_RATIO, RIM_MIN);
   const driftDuration = (DRIFT_BASE_SECONDS / (1 + stateMotion.speed)) * 2;
 

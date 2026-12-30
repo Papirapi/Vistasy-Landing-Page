@@ -8,7 +8,7 @@ import { useGSAP } from "@/lib/gsap-client";
 const HeroLive = createContext<{ inView: boolean }>({ inView: true });
 export const useHeroLive = () => useContext(HeroLive);
 
-export function HeroMotion({ children, className }: { children: React.ReactNode; className?: string }) {
+export function HeroMotion({ children, ...rest }: React.ComponentPropsWithoutRef<"section">) {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   useGSAP(() => {
@@ -23,7 +23,7 @@ export function HeroMotion({ children, className }: { children: React.ReactNode;
   }, []);
   return (
     <HeroLive.Provider value={{ inView }}>
-      <section ref={ref} className={className} data-intro="">
+      <section ref={ref} data-intro="" {...rest}>
         {children}
       </section>
     </HeroLive.Provider>

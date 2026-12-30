@@ -9,6 +9,7 @@ import { useHashTabs } from "@/lib/use-hash-tabs";
 import { useTabIndicator } from "@/lib/use-tab-indicator";
 import { rememberInvite, useRememberedInvite } from "@/lib/invite-memory";
 import { Icon } from "@/components/icon";
+import retail from "@/constants/retail-plans.json";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 const AUDIENCES = ["people", "retailers"] as const;
@@ -125,8 +126,13 @@ function PilotForm() {
   const t = useTranslations("ContactPage");
   const { pilot } = useSchemas();
   type Fields = z.infer<typeof pilot>;
-  const { register, handleSubmit, getValues, formState: { errors } } = useForm<Fields>({ resolver: zodResolver(pilot), mode: "onTouched" });
+  const { register, handleSubmit, getValues, setValue, formState: { errors } } = useForm<Fields>({ resolver: zodResolver(pilot), mode: "onTouched" });
   const [status, setStatus] = useState<Status>("idle");
+  // coming from the cost estimate on the pricing page (?scans=3000): the message opens with that number
+  useEffect(() => {
+    const scans = Number(new URLSearchParams(window.location.search).get("scans"));
+    if (Number.isInteger(scans) && scans > 0 && scans <= retail.max && !getValues("message")) setValue("message", t("retailers.scans", { n: scans }));
+  }, [getValues, setValue, t]);
   if (status === "sent" || status === "failed")
     return (
       <Outcome

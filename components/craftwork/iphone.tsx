@@ -27,7 +27,8 @@ const RADIUS_H = (SCREEN_RADIUS / SCREEN_WIDTH) * 100;
 const RADIUS_V = (SCREEN_RADIUS / SCREEN_HEIGHT) * 100;
 const ISLAND_TOP_PCT = (ISLAND_Y / PHONE_HEIGHT) * 100;
 
-const SCREEN_BOX = {
+/** the screen rectangle inside the frame, in percent (shared with the layers that lift off it) */
+export const SCREEN_BOX = {
   left: `${LEFT_PCT}%`,
   top: `${TOP_PCT}%`,
   width: `${WIDTH_PCT}%`,

@@ -45,6 +45,20 @@ for (const p of catalog.prices) {
     }
   }
 }
+// the retail estimate's numbers (constants/retail-plans.json) against the plans as written
+const retail = JSON.parse(readFileSync(new URL("../constants/retail-plans.json", import.meta.url)));
+for (const plan of retail.plans) {
+  for (const locale of ["en", "fr"]) {
+    const at = `PricingPage.retailers.${plan.key}`;
+    const scans = String(get(messages[locale], `${at}.scans`)).replace(/(\d)[,\s\u00a0\u202f](?=\d{3})/g, "$1");
+    const price = String(get(messages[locale], `${at}.price`));
+    const ok = pattern(shown(plan.monthly, locale), retail.currency, locale).test(price) && pattern(shown(plan.extra, locale), retail.currency, locale).test(scans) && new RegExp(`(^|\\D)${plan.included}(\\D|$)`).test(scans);
+    if (!ok) {
+      errors++;
+      console.log(`ERROR retail ${plan.key}: ${locale} reads "${price}" and "${scans}", not ${plan.monthly} / ${plan.included} / ${plan.extra}`);
+    }
+  }
+}
 console.log(errors ? `${errors} mismatch(es) between the site and the Paddle catalog.` : "Every price set in the catalog matches the site.");
 if (blanks) console.log(`${blanks} catalog price(s) still blank.`);
 process.exit(errors || (strict && blanks) ? 1 : 0);

@@ -34,7 +34,11 @@
     },
     "refund": {
       "title": "Politique de remboursement",
-      "description": "Un remboursement intégral dans les 14 jours suivant tout paiement, et comment le demander."
+      "description": "Un remboursement intégral dans les 14 jours suivant votre premier paiement, et comment le demander."
+    },
+    "sample": {
+      "title": "Exemple complet de lecture de peau",
+      "description": "Les seize lectures de la peau tirées d'un selfie, avec des scores d'exemple, ce que chacune signifie, les ingrédients recherchés et une vérification de produit."
     }
   },
   "NavBar": {
@@ -72,7 +76,8 @@
     "legal": "Mentions légales",
     "terms": "Conditions d'utilisation",
     "privacy": "Politique de confidentialité",
-    "refund": "Politique de remboursement"
+    "refund": "Politique de remboursement",
+    "sample": "Exemple de lecture"
   },
   "InviteForm": {
     "label": "E-mail pour votre invitation",
@@ -88,10 +93,14 @@
     "hero": {
       "title": "Ce dont votre peau a besoin.",
       "lede": "Un selfie à la lumière du jour vous donne seize lectures de la peau, une routine choisie selon les preuves par ingrédient, et un verdict sur n'importe quel produit avant de l'acheter. Jamais classé par marque.",
+      "side": {
+        "title": "Jamais classé par marque.",
+        "text": "Un selfie à la lumière du jour devient seize lectures de votre peau. Gratuit : votre résultat global, vos trois préoccupations principales et la vérification de produit. Premium : chaque lecture et votre routine complète."
+      },
       "note": "Commencez gratuitement, sans période d'essai : votre résultat global et vos trois préoccupations principales. Votre photo peut être supprimée dès qu'elle est analysée.",
       "eyebrow": "Avant-première sur invitation",
       "chips": {
-        "free": "Gratuit, pas un essai",
+        "free": "Commencez gratuitement, sans période d'essai",
         "photo": "Supprimez votre photo juste après la notation"
       },
       "phone": {
@@ -247,7 +256,7 @@
     "independence": {
       "title": "Classé par ingrédients et par preuves. Jamais par marque.",
       "intro": "Quatre règles gardent chaque recommandation centrée sur votre peau, et rien d'autre.",
-      "i1": "Le classement n'est jamais à vendre. Les marques ne peuvent pas nous payer et il n'y a pas de publicité. Certains liens vers des boutiques peuvent nous rapporter une commission ; elle ne décide jamais de ce que nous recommandons.",
+      "i1": "Le classement n'est jamais à vendre. Les marques ne peuvent pas nous payer et il n'y a pas de publicité. Certains liens vers des boutiques peuvent nous rapporter une commission\u00a0; elle ne décide jamais de ce que nous recommandons.",
       "i2": "Le catalogue d'un magasin s'applique après le classement, seulement pour montrer ce qui est en stock. Le personnel ne peut pas réordonner les résultats.",
       "i3": "Une mise en garde, un conflit ou une note de preuve ne peut être ni retiré ni adouci sur demande.",
       "linkHow": "Comment nous restons indépendants",
@@ -286,6 +295,18 @@
         "q8": {
           "q": "Qui peut utiliser VISTASY\u00a0?",
           "a": "Toute personne de plus de 18 ans. VISTASY est sur invitation pendant l'avant-première, et nous envoyons un lien de connexion quand votre tour vient."
+        },
+        "tone": {
+          "q": "Est-ce que cela fonctionne sur ma couleur de peau\u00a0?",
+          "a": "La couleur de peau n'est jamais notée. Les marques foncées et le teint irrégulier sont jugés par rapport à votre propre peau. Nous préparons une étude de nos scores sur différentes couleurs de peau et nous publierons les résultats."
+        },
+        "photo": {
+          "q": "Où va ma photo\u00a0?",
+          "a": "Elle est stockée à Francfort, en Allemagne. Pour la lire, nous l'envoyons à l'API Gemini de Google et à nos propres modèles d'image à Londres, où les copies sont supprimées dès qu'elles ont été lues. Vous choisissez\u00a0: la garder 30 jours, ou la faire supprimer juste après vos résultats."
+        },
+        "refund": {
+          "q": "Puis-je annuler ou être remboursé\u00a0?",
+          "a": "Oui. Annulez à tout moment\u00a0: Premium reste actif jusqu'à la fin de la période payée. Vous pouvez aussi demander un remboursement intégral dans les 14 jours suivant votre premier paiement, sans donner de raison. Les renouvellements ne sont pas remboursés."
         }
       }
     },
@@ -311,7 +332,27 @@
       },
       "sarah": {
         "title": "Vos questions, répondues à partir de votre lecture",
-        "say": "Je réponds à partir de votre lecture, et je dis quand je n'ai pas de données."
+        "sample": "Réponses d'exemple",
+        "ask": {
+          "score": {
+            "q": "Que signifie mon 51\u00a0?",
+            "a": "C'est votre score de texture. Trois lectures ont donné de 49 à 54, très proches\u00a0: vous pouvez vous y fier."
+          },
+          "why": {
+            "q": "Pourquoi l'acide glycolique\u00a0?",
+            "a": "La texture est votre lecture la plus haute. Nous cherchons 5 à 10\u00a0%, et votre lotion en contient environ 7\u00a0%."
+          },
+          "future": {
+            "q": "À quoi ressemblera ma peau dans un an\u00a0?",
+            "a": "Je n'ai pas de données là-dessus, alors je ne devine pas."
+          }
+        }
+      },
+      "week8": "Semaine 8",
+      "all": {
+        "title": "Les seize, en un seul selfie",
+        "link": "Voir l'exemple complet",
+        "top": "Trois premières gratuites"
       }
     },
     "highlight": {
@@ -641,6 +682,16 @@
         "fee": "Frais de plateforme offerts",
         "ab": "Un test A/B sur vos pages produit",
         "study": "Une étude de cas publique"
+      },
+      "estimate": {
+        "title": "Combien paierait votre boutique\u00a0?",
+        "scans": "Scans par mois",
+        "on": "par mois avec {plan}",
+        "flat": "{base}, avec {included} scans inclus.",
+        "extra": "{base} plus {n} scans supplémentaires à {rate} chacun.",
+        "switch": "{plan} devient le plan le moins cher à partir de {n} scans par mois.",
+        "more": "Au-delà de {n} scans par mois, le prix est convenu avec vous.",
+        "cta": "Réserver un appel pilote"
       }
     },
     "faq": {
@@ -652,7 +703,7 @@
         },
         "q2": {
           "q": "Gagnez-vous quelque chose sur mes achats\u00a0?",
-          "a": "Parfois. Certains liens vers des boutiques nous rapportent une petite commission quand vous achetez, sans surcoût pour vous. C'est toujours indiqué, et cela ne change jamais les produits que nous recommandons : le classement est fait avant le choix de la boutique."
+          "a": "Parfois. Certains liens vers des boutiques nous rapportent une petite commission quand vous achetez, sans surcoût pour vous. C'est toujours indiqué, et cela ne change jamais les produits que nous recommandons\u00a0: le classement est fait avant le choix de la boutique."
         },
         "q3": {
           "q": "Que paie une formule enseigne\u00a0?",
@@ -691,7 +742,8 @@
       "company": "Entreprise",
       "email": "E-mail professionnel",
       "message": "À propos de votre magasin",
-      "submit": "Réserver un appel pilote"
+      "submit": "Réserver un appel pilote",
+      "scans": "Nous prévoyons environ {n, number} scans par mois."
     },
     "errors": {
       "emailRequired": "Saisissez votre e-mail",
@@ -761,5 +813,117 @@
     "updated": "Dernière mise à jour : {date}",
     "related": "Autres politiques",
     "yourData": "Vos données, en clair"
+  },
+  "SamplePage": {
+    "title": "Une lecture, en entier.",
+    "lede": "Toutes les lectures tirées d'un seul selfie, avec des scores d'exemple. Les trois premières sont gratuites. Premium ouvre les autres.",
+    "sample": "Scores d'exemple",
+    "free": "Gratuit",
+    "premium": "Premium",
+    "top": "Les trois premières",
+    "rest": "Les treize autres",
+    "uses": "Ingrédients recherchés",
+    "reads": "Trois lectures\u00a0: {lo} à {hi}",
+    "unread": "Sans score",
+    "unreadText": "Cette photo ne le montre pas assez clairement\u00a0: nous le disons au lieu de deviner.",
+    "photoAlt": "Le selfie d'exemple, avec la zone lue marquée sur le visage.",
+    "regions": {
+      "face": "Tout le visage",
+      "forehead": "Front",
+      "underEye": "Sous les yeux",
+      "tZone": "Zone T",
+      "cheeks": "Joues"
+    },
+    "readings": {
+      "texture": {
+        "name": "Texture",
+        "what": "Rugosités et irrégularités visibles en lumière rasante.",
+        "uses": "Acide glycolique, Acide lactique, Urée"
+      },
+      "photodamage": {
+        "name": "Photovieillissement",
+        "what": "Ce que le soleil laisse avec les années\u00a0: taches, lignes, moins de fermeté.",
+        "uses": "SPF\u00a030 ou plus, Vitamine\u00a0C, Rétinoïdes"
+      },
+      "blemishes": {
+        "name": "Imperfections",
+        "what": "Boutons visibles, pores obstrués et petits reliefs.",
+        "uses": "Acide salicylique, Acide azélaïque, Niacinamide"
+      },
+      "darkCircles": {
+        "name": "Cernes",
+        "what": "Ombre ou couleur sous les yeux.",
+        "uses": "Caféine, Vitamine\u00a0K, SPF"
+      },
+      "pores": {
+        "name": "Pores visibles",
+        "what": "Ouvertures visibles sur le nez et le centre des joues.",
+        "uses": "Niacinamide, Acide salicylique"
+      },
+      "unevenTone": {
+        "name": "Teint irrégulier",
+        "what": "Couleur inégale sur le visage, jugée par rapport à votre propre peau.",
+        "uses": "Vitamine\u00a0C, Niacinamide, SPF"
+      },
+      "fineLines": {
+        "name": "Ridules",
+        "what": "Lignes dues aux expressions et au soleil au fil des années.",
+        "uses": "Rétinoïdes, Peptides, SPF"
+      },
+      "dullness": {
+        "name": "Teint terne",
+        "what": "Une peau qui reflète moins la lumière et manque d'éclat.",
+        "uses": "Vitamine\u00a0C, Acide lactique, Acide hyaluronique"
+      },
+      "pigmentation": {
+        "name": "Pigmentation",
+        "what": "Zones plus foncées, jugées par rapport à votre propre peau.",
+        "uses": "Acide azélaïque, Vitamine\u00a0C, SPF"
+      },
+      "oiliness": {
+        "name": "Brillance",
+        "what": "Aspect brillant, surtout dans la zone T.",
+        "uses": "Niacinamide, Zinc\u00a0PCA"
+      },
+      "darkMarks": {
+        "name": "Marques foncées",
+        "what": "Marques planes laissées par une imperfection disparue.",
+        "uses": "Acide azélaïque, Niacinamide, Acide tranexamique"
+      },
+      "redness": {
+        "name": "Rougeurs",
+        "what": "Zones rouges, souvent sur les joues et le nez.",
+        "uses": "Acide azélaïque, Centella, Céramides"
+      },
+      "dryness": {
+        "name": "Sécheresse",
+        "what": "Peau qui pèle, tiraille ou prend un aspect cendré.",
+        "uses": "Glycérine, Urée, Céramides"
+      },
+      "blackheads": {
+        "name": "Points noirs",
+        "what": "Pores ouverts remplis de sébum qui a foncé à l'air.",
+        "uses": "Acide salicylique, Argile"
+      },
+      "razorBumps": {
+        "name": "Poils incarnés",
+        "what": "Petits reliefs là où le poil rasé repousse dans la peau.",
+        "uses": "Acide glycolique, Acide salicylique"
+      },
+      "milia": {
+        "name": "Grains de milium",
+        "what": "Tout petits grains blancs et fermes, souvent près des yeux.",
+        "uses": "Rétinoïdes"
+      }
+    },
+    "calls": {
+      "title": "Ce que demandent les trois premières.",
+      "text": "Chaque score mène à un ingrédient, puis à un produit qui en contient assez. Votre routine complète fait partie de Premium.",
+      "grades": "Quelle est la solidité des preuves\u00a0?",
+      "link": "Lire la méthodologie"
+    },
+    "check": {
+      "title": "Puis vérifiez ce que vous avez déjà."
+    }
   }
 }

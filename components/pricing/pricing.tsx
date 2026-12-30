@@ -5,6 +5,7 @@ import { Icon } from "@/components/icon";
 import { Split } from "@/components/split";
 import { Ticker } from "@/components/kit/ticker";
 import { InviteForm, type InviteStrings } from "@/components/invite-form";
+import { RetailEstimate, type EstimateStrings } from "@/components/pricing/retail-estimate";
 import { BillingCycle, type BillingCycleStrings, type Cycle } from "@/components/craftwork/billing-cycle";
 import { useHashTabs } from "@/lib/use-hash-tabs";
 import { useTabIndicator } from "@/lib/use-tab-indicator";
@@ -20,7 +21,7 @@ type Props = {
   className?: string;
   tabs: { label: string; people: string; retailers: string };
   people: { free: Plan; premium: Plan; billing: Billing; inviteTitle: string; inviteText: string; invite: InviteStrings; note: string; dataLink: string };
-  retailers: { plans: Plan[]; pilot: { title: string; terms: { key: string; text: string }[] }; cta: string };
+  retailers: { plans: Plan[]; pilot: { title: string; terms: { key: string; text: string }[] }; cta: string; estimate: EstimateStrings };
   /** each audience's questions, rendered on the server and shown inside its own tab (critique round 3) */
   faq: { title: string; people: ReactNode; retailers: ReactNode };
 };
@@ -132,7 +133,10 @@ export function Pricing({ locale, className, tabs, people, retailers, faq }: Pro
             </Arrive>
           ))}
         </div>
-        <Arrive d={3} className="mt-12 md:mt-14">
+        <Arrive d={3} className="mt-5 lg:mt-6">
+          <RetailEstimate locale={locale} names={Object.fromEntries(retailers.plans.map((p) => [p.key, p.name]))} s={retailers.estimate} />
+        </Arrive>
+        <Arrive d={4} className="mt-12 md:mt-14">
           <Anchor>
             <div className="grid gap-8 p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
               <div>

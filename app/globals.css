@@ -1109,7 +1109,7 @@ html:not(.js) .scrolly-panel { position: relative; opacity: 1; transform: none; 
   html.follow-on .lane-1col { grid-template-columns: minmax(0, 1fr); }
   html.follow-on .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html.follow-on .bento > * { grid-column: auto; grid-row: auto; }
-  html.follow-on .bento > :nth-child(1), html.follow-on .bento > :nth-child(4), html.follow-on .bento > :nth-child(5) { grid-column: 1 / -1; }
+  html.follow-on .bento > :nth-child(1), html.follow-on .bento > :nth-child(n + 4) { grid-column: 1 / -1; }
   /* the landing: the invite panel makes room on its right; the phone rises out of the panel's top edge */
   html.follow-on .close-grid { grid-template-columns: minmax(0, 1fr) var(--dock-w); grid-template-areas: "text dock" "form dock"; align-items: start; column-gap: clamp(40px, 5vw, 72px); }
   html.follow-on .close-text { grid-area: text; }
@@ -1149,3 +1149,178 @@ html.intro-on .intro-fill { animation: intro-wipe 0.95s cubic-bezier(0.65, 0, 0.
 html.intro-on .intro-l > span { animation: intro-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(0.72s + var(--i) * 45ms); }
 @keyframes intro-wipe { to { clip-path: inset(0 0 0 0); } }
 @keyframes intro-rise { to { transform: none; } }
+/* ── the opening scene (after MotionSites' Emberbun): the phone in daylight between the promise and its proof,
+   opening into its layers as you scroll. Base styles are the still version (reduced motion, no script): the
+   hero, then the four steps as a list. html.story-on, set by lib/story.ts, overlays the steps on the scene. ── */
+.story { --ph-w: min(360px, 84vw, calc((100svh - var(--nav-h) - 28px) * 0.491)); --pad: var(--gutter); position: relative; isolation: isolate; margin-top: calc(-1 * var(--nav-h)); background: var(--ground-2); }
+/* a studio wall in daylight: pale at the top, lavender where it meets the floor, then the next section's ground */
+.story-bg { position: absolute; inset: 0; width: 100%; z-index: -1; overflow: hidden;
+  background: linear-gradient(180deg, var(--ground) 0%, color-mix(in srgb, var(--lav) 34%, var(--ground)) 44%, color-mix(in srgb, var(--lav) 78%, var(--ground)) 76%, color-mix(in srgb, var(--lav) 30%, var(--ground-2)) 82%, var(--ground-2) 100%); }
+.dark .story-bg { background: linear-gradient(180deg, var(--ground) 0%, color-mix(in srgb, var(--cross) 12%, var(--ground)) 44%, color-mix(in srgb, var(--cross) 30%, var(--ground)) 76%, color-mix(in srgb, var(--cross) 9%, var(--ground-2)) 82%, var(--ground-2) 100%); }
+/* the light of a window on that wall, moving across it as the scene plays */
+.story-window { position: absolute; left: 44%; top: -4svh; width: 46vw; height: 84svh; filter: blur(14px); opacity: 0.8;
+  background: linear-gradient(#fff, #fff) 0 0 / 47% 47% no-repeat, linear-gradient(#fff, #fff) 100% 0 / 47% 47% no-repeat, linear-gradient(#fff, #fff) 0 100% / 47% 47% no-repeat, linear-gradient(#fff, #fff) 100% 100% / 47% 47% no-repeat;
+  transform: translateX(calc(var(--p, 0) * -52vw)) skewX(-16deg) rotate(7deg); }
+.dark .story-window { opacity: 0.07; }
+.story-h1 { font-size: clamp(2.75rem, min(5.3vw + 0.2rem, 10svh), 5.25rem); line-height: 0.98; letter-spacing: -0.045em; font-weight: 500; text-wrap: balance; }
+
+.story-a { padding: calc(var(--nav-h) + 28px) var(--pad) 40px; }
+.story-side { margin-top: 40px; max-width: 34rem; }
+.story-side .text-display { max-width: 12ch; }
+.follow-phone { width: var(--ph-w); margin-inline: auto; }
+.story-b { padding: 72px var(--pad) var(--space-tight); max-width: 72rem; margin-inline: auto; }
+.story-head h2 { max-width: 15ch; }
+.story-labels { display: grid; gap: 20px; margin-top: 40px; list-style: none; padding: 0; }
+.lab-body { height: 100%; padding: 28px; border-radius: 24px; background: var(--sheet); box-shadow: var(--edge), var(--e2); }
+.dark .lab-body { background: var(--sheet-2); }
+.lab-title { display: flex; align-items: center; gap: 12px; font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.012em; font-weight: 500; }
+.lab-n { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--shell); color: var(--on-shell); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; }
+.lab-text { margin-top: 10px; max-width: 46ch; color: var(--ink-2); }
+.lab-visual { margin-top: 24px; }
+.lab-line { display: none; }
+@media (min-width: 768px) {
+  .story-labels { display: block; columns: 2; column-gap: 20px; }
+  .story-label { break-inside: avoid; padding-bottom: 20px; }
+}
+
+/* the phone and its layers. The rig keeps depth, so nothing on it may clip, fade or filter as a whole */
+.story-rig { position: relative; transform-style: preserve-3d; }
+.story-rig[data-open] { will-change: transform; }
+.story-slab { position: absolute; inset: 0.6%; border-radius: 16.9% / 8.3%; background: color-mix(in srgb, var(--cross) 34%, var(--sheet)); transform: translateZ(-12px); visibility: hidden; box-shadow: 0 0 0 1px rgba(22, 21, 29, 0.06), calc(34px * var(--open, 0)) calc(50px * var(--open, 0)) 80px rgba(54, 42, 128, calc(0.3 * var(--open, 0))); }
+.story-rig[data-open] .story-slab { visibility: visible; }
+.dark .story-slab { background: color-mix(in srgb, var(--cross) 30%, var(--ground)); box-shadow: 40px 60px 90px 10px rgba(0, 0, 0, 0.6); }
+.plate { --o: 0; position: absolute; visibility: hidden; pointer-events: none; transform-style: preserve-3d; }
+.plate-face { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; opacity: var(--o); background: var(--ground); transition: box-shadow var(--t-std) var(--ease-out); }
+.plate-edge { position: absolute; inset: 0; opacity: var(--o); background: color-mix(in srgb, var(--cross) 26%, var(--sheet)); transform: translateZ(-7px); }
+.dark .plate-edge { background: color-mix(in srgb, var(--cross) 36%, var(--ground)); }
+.story-rig[data-open] .plate-face { box-shadow: 0 0 0 1px rgba(22, 21, 29, 0.07); }
+.story-rig[data-open] .plate-edge { box-shadow: 26px 40px 60px rgba(54, 42, 128, 0.26); }
+.story-rig[data-open] .plate[data-on] .plate-face { box-shadow: 0 0 0 2.5px var(--cross); }
+.plate-mark { position: absolute; left: 95%; top: 11%; width: 0; height: 0; }
+/* the selfie closes in on the face as its layer lifts; flat, it sits exactly over the live camera */
+.plate-photo { transform: translateX(-42%) scale(calc(1 + 0.42 * var(--open, 0))); transform-origin: 56% 17%; }
+
+/* the still hero on phones already shows the phone: the steps follow as cards */
+html.story-on .lab-visual { display: none; }
+
+/* phones: the promise, then the phone at once, then its proof (which stays beside the promise on wide screens) */
+@media (max-width: 1023.98px) {
+  .story { display: grid; grid-template-columns: minmax(0, 1fr); padding: calc(var(--nav-h) + 24px) 0 56px; }
+  .story-a { display: contents; }
+  .story-lead { padding: 0 var(--pad) 32px; }
+  .story-slot { order: 1; min-width: 0; }
+  .story-side { order: 2; margin-top: 24px; padding: 0 var(--pad); }
+}
+
+@media (max-width: 1023.98px) {
+  /* one screen, pinned under the header: the title over the stack, the step being read below it */
+  html.story-on .story-scene { position: relative; height: calc(100svh - var(--nav-h)); overflow-x: clip; }
+  html.story-on .story-b { position: absolute; inset: 0; max-width: none; padding: 0; pointer-events: none; }
+  html.story-on .story-head { position: absolute; inset: 18px var(--pad) auto; opacity: 0; text-align: center; }
+  html.story-on .story-head h2 { font-size: var(--text-headline); line-height: 1.1; max-width: 20ch; margin-inline: auto; }
+  html.story-on .story-more { display: none; }
+  html.story-on .story-labels { display: block; columns: auto; margin: 0; }
+  html.story-on .story-label { position: absolute; padding: 0; left: var(--pad); right: var(--pad); bottom: 16px; opacity: 0; }
+  html.story-on .story-label .lab-body { height: auto; padding: 18px 20px; max-width: 30rem; margin-inline: auto; transition: opacity var(--t-std) var(--ease-out), translate var(--t-std) var(--ease-out); }
+  html.story-on .story-label:not([data-on="true"]) .lab-body { opacity: 0; translate: 0 10px; }
+  html.story-on .lab-text { margin-top: 6px; font-size: var(--text-small); line-height: 1.5; }
+}
+
+@media (min-width: 1024px) {
+  .story { --ph-w: min(390px, 27vw, calc((100svh - var(--nav-h) - 32px) * 0.491)); --pad: clamp(28px, 4.4vw, 72px); }
+  .story-bg { height: 100svh; bottom: auto; }
+  .story-a { display: grid; grid-template-columns: minmax(0, 1fr) var(--ph-w) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 64px); align-items: center; height: 100svh; padding: var(--nav-h) var(--pad) 0; }
+  .story-side { grid-column: 3; margin-top: 0; max-width: 23rem; }
+  .story .follow-phone { position: absolute; z-index: 20; left: calc(50% - var(--ph-w) / 2); top: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--ph-w) * 882 / 433) / 2 - 4px); margin: 0; }
+  .story-b { padding-top: var(--space-section); }
+
+  /* the phone leaves this section and lands in the closing panel, so the scene stacks above the sections after it */
+  html.story-on .story { height: 430svh; z-index: 20; }
+  html.story-on .story-b { position: absolute; inset: 0 0 auto; z-index: 21; width: 100%; max-width: none; height: 100svh; padding: 0; pointer-events: none; }
+  /* pinning wraps the words in a box of its own, which must let clicks through to the form as they do */
+  html.story-on .pin-spacer:has(> .story-b) { pointer-events: none; }
+  html.story-on .story-head { position: absolute; left: var(--pad); top: calc(var(--nav-h) + 7svh); width: min(27vw, 25rem); opacity: 0; }
+  html.story-on .story-labels { display: block; columns: auto; margin: 0; }
+  html.story-on .story-label { position: absolute; padding: 0; left: 0; top: 0; width: min(20rem, 25vw); height: 0; opacity: 0; }
+  html.story-on .story-label[data-on="true"] { z-index: 2; }
+  html.story-on .story-label > * { transition: opacity var(--t-std) var(--ease-out); }
+  html.story-on .story-label[data-under] > * { opacity: 0; }
+  html.story-on .lab-line { display: block; position: absolute; right: calc(100% + 2px); top: 0; height: 1.5px; margin-top: -0.75px; background: var(--ink); transform-origin: 0 50%; }
+  html.story-on .lab-line::before { content: ""; position: absolute; left: -3px; top: -2.25px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+  html.story-on .lab-body { position: absolute; left: 0; top: -30px; width: 100%; height: auto; padding: 16px 18px 16px 16px; border-radius: 20px; background: transparent; box-shadow: none; transition: background-color var(--t-std) var(--ease-out), box-shadow var(--t-std) var(--ease-out), opacity var(--t-std) var(--ease-out); }
+  html.story-on .story-label[data-on="true"] .lab-body { background: var(--sheet); box-shadow: var(--edge), var(--e3); }
+  html.dark.story-on .story-label[data-on="true"] .lab-body { background: var(--sheet-2); }
+  html.story-on .story-label:not([data-on="true"]) .lab-n { background: color-mix(in srgb, var(--shell) 12%, transparent); color: var(--ink); }
+  html.story-on .lab-text { margin-top: 6px; font-size: var(--text-small); line-height: 1.45; opacity: 0; transition: opacity var(--t-std) var(--ease-out); }
+  html.story-on .story-label[data-on="true"] .lab-text { opacity: 1; }
+}
+/* the header lines up with the scene's wide columns on the home page */
+@media (min-width: 1024px) { body:has(.story) .site-nav > .wrap { max-width: none; padding-inline: clamp(28px, 4.4vw, 72px); } }
+
+/* ── all sixteen readings on one card (home): the three a free scan opens carry the accent ── */
+.all-card { container-type: inline-size; }
+.all-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+/* four across once the longest name fits ("Photovieillissement"); by the card, whose width the phone's lane decides */
+@container (min-width: 540px) { .all-reads { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px; } }
+.all-reads .meter i { background: var(--ink-4); }
+.dark :is(.all-reads, .cw-compare-before) .meter { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.dark :is(.all-reads, .cw-compare-before) .meter i { background: color-mix(in srgb, var(--ink) 58%, var(--sheet-2)); }
+.all-reads .meter i::after { content: none; }
+.all-reads [data-free] .meter i, .dark .all-reads [data-free] .meter i { background: var(--cross); }
+
+/* ── the full sample read: the photo stays, the readings pass it, and the ring moves to the part of the face
+   each one is read from. The regions are percentages of the photo's own frame, measured on this picture. ── */
+.sr-card { padding: 12px; }
+.sr-photo { position: relative; overflow: hidden; border-radius: calc(var(--r-sheet) - 6px); aspect-ratio: 495 / 525; }
+.sr-img { position: absolute; left: -95.5%; top: 3.8%; width: 252.5%; aspect-ratio: 1250 / 1506; }
+.sr-mark { position: absolute; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff, 0 0 0 4px color-mix(in srgb, #6a4dff 62%, transparent);
+  transition: left 0.55s var(--ease-out), top 0.55s var(--ease-out), width 0.55s var(--ease-out), height 0.55s var(--ease-out), opacity 0.3s var(--ease-out); }
+.sr-mark { left: 19.7%; top: 26.7%; width: 45.5%; height: 58.6%; }
+.sr-mark.b { opacity: 0; }
+.sr:has([data-region="forehead"][data-on="true"]) .sr-mark { left: 26.5%; top: 27.4%; width: 22.7%; height: 12.9%; }
+.sr:has([data-region="underEye"][data-on="true"]) .sr-mark { left: 25.4%; top: 49%; width: 12%; height: 6%; }
+.sr:has([data-region="underEye"][data-on="true"]) .sr-mark.b { left: 46.2%; top: 52.8%; width: 14%; height: 6.4%; opacity: 1; }
+.sr:has([data-region="tZone"][data-on="true"]) .sr-mark { left: 26.5%; top: 27.4%; width: 24%; height: 12.9%; }
+.sr:has([data-region="tZone"][data-on="true"]) .sr-mark.b { left: 33%; top: 43.5%; width: 12%; height: 20%; opacity: 1; }
+.sr:has([data-region="cheeks"][data-on="true"]) .sr-mark { left: 22.4%; top: 53%; width: 10.4%; height: 13%; }
+.sr:has([data-region="cheeks"][data-on="true"]) .sr-mark.b { left: 45%; top: 57%; width: 17.6%; height: 14.6%; opacity: 1; }
+.sr-now { height: 104px; }
+.sr-cap.scrolly-panel { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 14px 0; }
+.sr-step { padding: 22px 16px; border-radius: var(--r-tile); transition: background-color var(--t-std) var(--ease-out); }
+@media (min-width: 640px) { .sr-step { padding: 26px 20px; } }
+.sr-step .meter i::after { content: none; }
+html.js .sr-step[data-on="true"] { background: var(--cross-soft); }
+html:not(.js) .sr-now { display: none; }
+@media (min-width: 1024px) {
+  .sr-top-note { display: none; }
+  /* with motion the script pins it (the smooth scroller's layer rules out sticky); without, plain sticky */
+  @media (prefers-reduced-motion: reduce) { .sr-visual { position: sticky; top: calc(var(--nav-h) + 32px); } }
+}
+@media (max-width: 1023.98px) {
+  .sr-note { display: none; }
+  .sr-visual { padding-bottom: 12px; }
+  .sr-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; padding: 8px; }
+  .sr-now { height: 100%; }
+  .sr-cap.scrolly-panel { padding: 0 10px 0 16px; }
+  .sr-mark { box-shadow: 0 0 0 1px #fff, 0 0 0 2.5px color-mix(in srgb, #6a4dff 62%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .sr-mark { transition: none; } }
+
+/* ── the retail cost estimate (pricing): a number to type and a track to drag ── */
+.est-number { width: 7.5ch; min-height: 44px; padding: 0 12px; box-sizing: content-box; text-align: right; font: 500 1.25rem / 1 var(--font-mono); color: var(--ink); background: var(--sheet-2); border-radius: var(--r-tile); box-shadow: inset 0 0 0 1px var(--rule); }
+.dark .est-number { background: var(--sheet-3); }
+.est-number:focus-visible { outline: 2px solid var(--cross); outline-offset: 2px; }
+.est-range { --fill: linear-gradient(var(--cross), var(--cross)) 0 0 / calc(14px + var(--v) * (100% - 28px)) 100% no-repeat; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin-inline: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.est-range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: var(--fill), color-mix(in srgb, var(--lav) 40%, var(--sheet-3)); }
+.est-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--fill), color-mix(in srgb, var(--lav) 40%, var(--sheet-3)); }
+.est-range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 1px rgba(22, 21, 29, 0.08), 0 2px 6px rgba(22, 21, 29, 0.22); transition: scale 0.16s var(--ease-out); }
+.est-range::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 1px rgba(22, 21, 29, 0.08), 0 2px 6px rgba(22, 21, 29, 0.22); }
+.est-range:active::-webkit-slider-thumb { scale: 1.08; }
+.est-range:focus-visible { outline: none; }
+.est-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--cross); outline-offset: 3px; }
+.est-range:focus-visible::-moz-range-thumb { outline: 2px solid var(--cross); outline-offset: 3px; }
+
+/* ── the phone's readings screen: the rest of the sixteen run on below its four cards and fade at the fold ── */
+.ph-more { flex: 1; min-height: 0; overflow: hidden; padding-top: 2px; font-size: 0.8125rem; -webkit-mask-image: linear-gradient(#000 45%, transparent 92%); mask-image: linear-gradient(#000 45%, transparent 92%); }
+.ph-more li { display: flex; align-items: center; justify-content: space-between; min-height: 34px; padding: 0 12px; border-top: 1px solid var(--rule-2); }
+.ph-more li:first-child { border-top: 0; }

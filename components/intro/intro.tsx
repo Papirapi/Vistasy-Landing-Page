@@ -55,8 +55,8 @@ export function Intro() {
       }
       // the curtain lifts from the bottom edge, so the hero is uncovered from the bottom up
       el.querySelector(".intro-curtain")?.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 100% 0)" }], { duration: EXIT, easing: EXPO, fill: "forwards" });
-      // the hero rises into place behind it: the cards column by column, the phone last and furthest
-      document.querySelectorAll<HTMLElement>("[data-intro] [data-collage-col]").forEach((col, c) =>
+      // the hero rises into place behind it: the copy block by block, the phone last and furthest
+      document.querySelectorAll<HTMLElement>("[data-intro] [data-story-rise]").forEach((col, c) =>
         Array.from(col.children).forEach((card, k) =>
           (card as HTMLElement).animate([{ transform: "translateY(140px)" }, { transform: "none" }], { duration: 1100, delay: 120 + c * 60 + k * 50, easing: SETTLE, fill: "backwards" })
         )

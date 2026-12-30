@@ -34,7 +34,11 @@
     },
     "refund": {
       "title": "Refund Policy",
-      "description": "A full refund within 14 days of any payment, and how to ask for it."
+      "description": "A full refund within 14 days of your first payment, and how to ask for it."
+    },
+    "sample": {
+      "title": "A full sample skin read",
+      "description": "All sixteen skin readings from one selfie, with sample scores, what each one means, the ingredients we look for and a product check."
     }
   },
   "NavBar": {
@@ -72,7 +76,8 @@
     "legal": "Legal",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
-    "refund": "Refund Policy"
+    "refund": "Refund Policy",
+    "sample": "A sample read"
   },
   "InviteForm": {
     "label": "E-mail for your invite",
@@ -88,10 +93,14 @@
     "hero": {
       "title": "Know what your skin needs.",
       "lede": "One daylight selfie gives you sixteen skin readings, a routine chosen by ingredient evidence, and a verdict on any product before you buy it. Never ranked by brand.",
+      "side": {
+        "title": "Never ranked by brand.",
+        "text": "One daylight selfie becomes sixteen skin readings. Free: your overall result, your top three concerns and the product check. Premium: every reading and your full routine."
+      },
       "note": "Start free, not a trial: your overall result and top three concerns. Your photo can be deleted right after it is scored.",
       "eyebrow": "Invite-only preview",
       "chips": {
-        "free": "Free, not a trial",
+        "free": "Start free, not a trial",
         "photo": "Delete your photo right after scoring"
       },
       "phone": {
@@ -286,6 +295,18 @@
         "q8": {
           "q": "Who can use VISTASY?",
           "a": "Anyone over 18. VISTASY is invite-only while in preview, and we send a sign-in link when your turn comes."
+        },
+        "tone": {
+          "q": "Does it work on my skin tone?",
+          "a": "Skin colour is never scored. Dark marks and uneven tone are judged against your own skin. We are working on a study of our scores across skin tones and will publish the results."
+        },
+        "photo": {
+          "q": "Where does my photo go?",
+          "a": "It is stored in Frankfurt, Germany. To read it, we send it to Google's Gemini API and to our own image models in London, where copies are deleted as soon as they have been read. You choose: keep it for 30 days, or have it deleted right after your results."
+        },
+        "refund": {
+          "q": "Can I cancel or get a refund?",
+          "a": "Yes. Cancel at any time and Premium stays active until the end of the period you have paid for. You can also ask for a full refund within 14 days of your first payment, without giving a reason. Renewals are not refunded."
         }
       }
     },
@@ -311,7 +332,27 @@
       },
       "sarah": {
         "title": "Questions, answered from your read",
-        "say": "I answer from your own read, and I say when I have no data."
+        "sample": "Sample answers",
+        "ask": {
+          "score": {
+            "q": "What does my 51 mean?",
+            "a": "It is your texture score. Three reads gave 49 to 54, close together, so you can trust it."
+          },
+          "why": {
+            "q": "Why glycolic acid?",
+            "a": "Texture is your highest reading. We look for 5 to 10%, and your toner holds about 7%."
+          },
+          "future": {
+            "q": "How will my skin look in a year?",
+            "a": "I have no data on that, so I will not guess."
+          }
+        }
+      },
+      "week8": "Week 8",
+      "all": {
+        "title": "All sixteen, from one selfie",
+        "link": "See the full sample read",
+        "top": "Top three free"
       }
     },
     "highlight": {
@@ -641,6 +682,16 @@
         "fee": "Platform fee waived",
         "ab": "An A/B test on your product pages",
         "study": "A public case study"
+      },
+      "estimate": {
+        "title": "What would your store pay?",
+        "scans": "Scans a month",
+        "on": "a month on {plan}",
+        "flat": "{base}, with {included} scans included.",
+        "extra": "{base} plus {n} extra scans at {rate} each.",
+        "switch": "{plan} becomes the cheaper plan from {n} scans a month.",
+        "more": "Above {n} scans a month, the price is agreed with you.",
+        "cta": "Book a pilot call"
       }
     },
     "faq": {
@@ -691,7 +742,8 @@
       "company": "Company",
       "email": "Work e-mail",
       "message": "About your store",
-      "submit": "Book a pilot call"
+      "submit": "Book a pilot call",
+      "scans": "We expect about {n, number} scans a month."
     },
     "errors": {
       "emailRequired": "Enter your e-mail",
@@ -761,5 +813,117 @@
     "updated": "Last updated {date}",
     "related": "Other policies",
     "yourData": "Your data, in plain words"
+  },
+  "SamplePage": {
+    "title": "One read, in full.",
+    "lede": "Every reading one selfie gives you, with sample scores. The top three are free. Premium opens the rest.",
+    "sample": "Sample scores",
+    "free": "Free",
+    "premium": "Premium",
+    "top": "The top three",
+    "rest": "The other thirteen",
+    "uses": "Ingredients we look for",
+    "reads": "Three reads: {lo} to {hi}",
+    "unread": "Not scored",
+    "unreadText": "This photo does not show it clearly enough, so we say so instead of guessing.",
+    "photoAlt": "The sample selfie, with the area being read marked on the face.",
+    "regions": {
+      "face": "Whole face",
+      "forehead": "Forehead",
+      "underEye": "Under the eyes",
+      "tZone": "T-zone",
+      "cheeks": "Cheeks"
+    },
+    "readings": {
+      "texture": {
+        "name": "Texture",
+        "what": "Roughness and unevenness that show in side light.",
+        "uses": "Glycolic acid, Lactic acid, Urea"
+      },
+      "photodamage": {
+        "name": "Photodamage",
+        "what": "What the sun leaves over the years: spots, lines, less firmness.",
+        "uses": "SPF\u00a030 or more, Vitamin\u00a0C, Retinoids"
+      },
+      "blemishes": {
+        "name": "Blemishes",
+        "what": "Visible spots, clogged pores and bumps.",
+        "uses": "Salicylic acid, Azelaic acid, Niacinamide"
+      },
+      "darkCircles": {
+        "name": "Dark circles",
+        "what": "Shadow or colour under the eyes.",
+        "uses": "Caffeine, Vitamin\u00a0K, SPF"
+      },
+      "pores": {
+        "name": "Visible pores",
+        "what": "Openings you can see on the nose and inner cheeks.",
+        "uses": "Niacinamide, Salicylic acid"
+      },
+      "unevenTone": {
+        "name": "Uneven tone",
+        "what": "Patchy colour across the face, judged against your own skin.",
+        "uses": "Vitamin\u00a0C, Niacinamide, SPF"
+      },
+      "fineLines": {
+        "name": "Fine lines",
+        "what": "Lines from expression, and from the sun over the years.",
+        "uses": "Retinoids, Peptides, SPF"
+      },
+      "dullness": {
+        "name": "Dullness",
+        "what": "Skin that reflects less light and looks flat.",
+        "uses": "Vitamin\u00a0C, Lactic acid, Hyaluronic acid"
+      },
+      "pigmentation": {
+        "name": "Pigmentation",
+        "what": "Darker patches, judged against your own skin.",
+        "uses": "Azelaic acid, Vitamin\u00a0C, SPF"
+      },
+      "oiliness": {
+        "name": "Oiliness",
+        "what": "Shine, usually strongest in the T-zone.",
+        "uses": "Niacinamide, Zinc\u00a0PCA"
+      },
+      "darkMarks": {
+        "name": "Dark marks",
+        "what": "Flat marks left where a blemish has gone.",
+        "uses": "Azelaic acid, Niacinamide, Tranexamic acid"
+      },
+      "redness": {
+        "name": "Redness",
+        "what": "Flushed areas, often on the cheeks and nose.",
+        "uses": "Azelaic acid, Centella, Ceramides"
+      },
+      "dryness": {
+        "name": "Dryness",
+        "what": "Flaking, tight lines or an ashy look.",
+        "uses": "Glycerin, Urea, Ceramides"
+      },
+      "blackheads": {
+        "name": "Blackheads",
+        "what": "Open pores filled with oil that has darkened in the air.",
+        "uses": "Salicylic acid, Clay"
+      },
+      "razorBumps": {
+        "name": "Razor bumps",
+        "what": "Small bumps where shaved hair grows back into the skin.",
+        "uses": "Glycolic acid, Salicylic acid"
+      },
+      "milia": {
+        "name": "Milia",
+        "what": "Tiny firm white bumps, often near the eyes.",
+        "uses": "Retinoids"
+      }
+    },
+    "calls": {
+      "title": "What the top three call for.",
+      "text": "Each score points to an ingredient, then to a product that holds enough of it. Your full routine is part of Premium.",
+      "grades": "How strong is the evidence?",
+      "link": "Read the methodology"
+    },
+    "check": {
+      "title": "Then check anything you own."
+    }
   }
 }

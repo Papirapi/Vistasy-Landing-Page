@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { m, AnimatePresence, useInView, useReducedMotion } from "motion/react";
-import { Iphone } from "@/components/craftwork/iphone";
+import { Iphone, SCREEN_BOX } from "@/components/craftwork/iphone";
 import { DynamicIsland } from "@/components/craftwork/dynamic-island";
 import { UnlockFaceId, type UnlockStatus } from "@/components/craftwork/unlock-face-id";
 import { RadarSweep } from "@/components/craftwork/radar-sweep";
@@ -14,9 +14,12 @@ import { Icon } from "@/components/icon";
 import { cn } from "@/lib/utils";
 
 export type PhoneReading = { key: string; name: string; value: number; lo: number; hi: number };
+type PhoneMore = { name: string; value: number }[];
 // shutter: HomePage.hero.phone.shutter ("Take the photo"), the shutter button's name; until the page passes
 // it, the button is named after what it plays, the sample read (sheet.title)
 export type PhoneStrings = { selfie: string; product: string; gate: string; title: string; meta: string; agree: string; shown: string; quality: string; shutter?: string };
+
+export type PhoneCheck = { img: string; name: string; meta: string; title: string; text: string };
 
 type Mode = "selfie" | "product";
 type IslandView = "idle" | "quality" | "title" | "agree";
@@ -40,13 +43,107 @@ function IslandStatus({ icon, tone, text }: { icon: string; tone: string; text: 
   );
 }
 
+// The three screens behind the camera. The phone shows them as panels, and the opening scene lifts the same
+// screens off it as layers, so what floats is always what the phone shows.
+function ReadingsScreen({ readings, more, s }: { readings: PhoneReading[]; more: PhoneMore; s: PhoneStrings }) {
+  return (
+    <div className="flex h-full flex-col gap-3 overflow-hidden px-5 pt-[22%] text-ink">
+      <p className="text-small text-ink-3">{s.meta}</p>
+      <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+        <span className="text-title">{s.title}</span>
+        <span className="v-tag cross">{s.agree}</span>
+      </p>
+      {readings.map((r) => (
+        <span key={r.key} className="g-card">
+          <Gauge g={r} size={40} />
+          <span className="g-name">{r.name}</span>
+        </span>
+      ))}
+      {/* the rest of the sixteen run on under the fold, as they do in the app */}
+      <ul className="ph-more">
+        {more.map((r) => (
+          <li key={r.name}>
+            <span>{r.name}</span>
+            <span className="font-mono font-medium">{r.value}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function RoutineScreen({ label }: { label: LabelData }) {
+  return (
+    <div className="grid h-full place-items-center px-4 pt-[14%] text-ink">
+      <div className="w-full">
+        <DispensingLabel data={label} className="sheet-lift" />
+      </div>
+    </div>
+  );
+}
+
+function CheckScreen({ check }: { check: PhoneCheck }) {
+  return (
+    <div className="flex h-full flex-col justify-center gap-4 px-5 text-ink">
+      <div className="flex items-center gap-3">
+        <span className="label-img h-16 w-16 flex-none">
+          <Image src={check.img} alt="" width={64} height={64} />
+        </span>
+        <span>
+          <span className="block text-title">{check.name}</span>
+          <span className="block text-small text-ink-3">{check.meta}</span>
+        </span>
+      </div>
+      <VerdictBand kind="caution" title={check.title} text={check.text} />
+    </div>
+  );
+}
+
+// The layers of one read, stacked flat on the phone's screen until the opening scene (lib/story.ts) tilts the
+// phone and lifts them apart: the selfie on top, the readings and the routine under it, and the phone itself,
+// showing the product check, at the bottom. Decorative: the same four steps are text beside them.
+export function PhoneLayers({ person, readings, more, label, s }: { person: { src: string }; readings: PhoneReading[]; more: PhoneMore; label: LabelData; s: PhoneStrings }) {
+  const layers = [
+    { key: "routine", node: <RoutineScreen label={label} /> },
+    { key: "readings", node: <ReadingsScreen readings={readings} more={more} s={s} /> },
+    {
+      key: "selfie",
+      node: (
+        <>
+          <span className="cam-backdrop" />
+          <div className="plate-photo absolute bottom-[-6%] left-1/2 h-[92%]" style={{ aspectRatio: "625 / 753" }}>
+            <Image src={person.src} alt="" fill quality={90} sizes="600px" className="object-contain object-bottom" />
+            <span className="scan-frame" />
+          </div>
+        </>
+      ),
+    },
+  ];
+  return (
+    <>
+      {/* where each label's line meets its layer */}
+      {["selfie", "readings", "routine", "check"].map((k) => (
+        <i key={k} className="plate-mark" data-plate-mark={k} aria-hidden="true" />
+      ))}
+      {layers.map((l) => (
+        <div key={l.key} className="plate" data-plate={l.key} aria-hidden="true" style={{ left: SCREEN_BOX.left, top: SCREEN_BOX.top, width: SCREEN_BOX.width, height: SCREEN_BOX.height }}>
+          <span className="plate-edge" style={{ borderRadius: SCREEN_BOX.borderRadius }} />
+          <div className="plate-face leading-[1.6]" style={{ borderRadius: SCREEN_BOX.borderRadius }}>
+            {l.node}
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
 // The app on a phone (Magic UI's iPhone frame): its camera is the hero, and the same phone follows the reader
 // through the steps of one read (the motion preset switches the panels). The camera's backdrop is
 // componentry's WebGL Liquid in the brand's lavender. Selfie and Product switch the camera mode, as in the
 // app. The read plays when the phone first comes into view and whenever the shutter is pressed: Smooth UI's
 // Unlock Face ID scans in the shutter, amicro's radar sweep turns on the face, and Smooth UI's Dynamic Island
 // carries the read's statuses (decorative: the same facts are text in the status line and the panels).
-export function Phone({ person, readings, label, check, s }: { person: { src: string; alt: string }; readings: PhoneReading[]; label: LabelData; check: { img: string; name: string; meta: string; title: string; text: string }; s: PhoneStrings }) {
+export function Phone({ person, readings, more, label, check, s }: { person: { src: string; alt: string }; readings: PhoneReading[]; more: PhoneMore; label: LabelData; check: PhoneCheck; s: PhoneStrings }) {
   const [mode, setMode] = useState<Mode>("selfie");
   const [status, setStatus] = useState<UnlockStatus>("idle");
   const [island, setIsland] = useState<IslandView>("idle");
@@ -193,42 +290,17 @@ export function Phone({ person, readings, label, check, s }: { person: { src: st
 
       {/* 1: the readings */}
       <div className="phone-panel bg-ground" data-follow-panel="" aria-hidden="true">
-        <div className="flex h-full flex-col gap-3 px-5 pt-[22%] text-ink">
-          <p className="text-small text-ink-3">{s.meta}</p>
-          <p className="text-title">{s.title}</p>
-          {readings.map((r) => (
-            <span key={r.key} className="g-card">
-              <Gauge g={r} size={40} />
-              <span className="g-name">{r.name}</span>
-            </span>
-          ))}
-          <span className="v-tag cross self-start">{s.agree}</span>
-        </div>
+        <ReadingsScreen readings={readings} more={more} s={s} />
       </div>
 
       {/* 2: the routine label */}
       <div className="phone-panel bg-ground" data-follow-panel="" aria-hidden="true">
-        <div className="grid h-full place-items-center px-4 pt-[14%] text-ink">
-          <div className="w-full">
-            <DispensingLabel data={label} className="sheet-lift" />
-          </div>
-        </div>
+        <RoutineScreen label={label} />
       </div>
 
       {/* 3: the product check */}
       <div className="phone-panel bg-ground" data-follow-panel="" aria-hidden="true">
-        <div className="flex h-full flex-col justify-center gap-4 px-5 text-ink">
-          <div className="flex items-center gap-3">
-            <span className="label-img h-16 w-16 flex-none">
-              <Image src={check.img} alt="" width={64} height={64} />
-            </span>
-            <span>
-              <span className="block text-title">{check.name}</span>
-              <span className="block text-small text-ink-3">{check.meta}</span>
-            </span>
-          </div>
-          <VerdictBand kind="caution" title={check.title} text={check.text} />
-        </div>
+        <CheckScreen check={check} />
       </div>
     </Iphone>
   );

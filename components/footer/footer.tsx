@@ -29,6 +29,7 @@ export default function Footer() {
           <h2 className="text-micro font-medium text-ink-3">{t("product")}</h2>
           <ul className={`mt-3 ${col}`}>
             <li><Link href="/how-it-works" className={a}>{n("howItWorks")}</Link></li>
+            <li><Link href="/sample-read" className={a}>{t("sample")}</Link></li>
             <li><Link href="/pricing" className={a}>{n("pricing")}</Link></li>
             <li><a href={APP_URL} className={a}>{t("app")}</a></li>
           </ul>

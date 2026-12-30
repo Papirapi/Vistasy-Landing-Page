@@ -3,8 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { pageMeta } from "@/lib/meta";
 import { APP_URL, CONTACT_EMAIL } from "@/constants/navbar-items-list";
 import { HeroMotion } from "@/components/home/hero-motion";
-import { HeroCollage } from "@/components/home/hero-collage";
-import { Phone } from "@/components/home/phone";
+import { Phone, PhoneLayers } from "@/components/home/phone";
 import { MetallicLink } from "@/components/craftwork/metallic-button";
 import { ContactReveal } from "@/components/craftwork/contact-reveal";
 import { WebGLLiquid } from "@/components/craftwork/webgl-liquid";
@@ -14,6 +13,9 @@ import { DispensingLabel } from "@/components/label";
 import { VerdictBand } from "@/components/verdict";
 import { VerdictDemo, type CheckItem } from "@/components/home/verdict-demo";
 import LogoCloud from "@/components/home/logo-cloud";
+import { AskSarah } from "@/components/home/ask-sarah";
+import { ProgressCompare } from "@/components/home/progress-compare";
+import { FREE_READINGS, SAMPLE_READ } from "@/constants/sample-read";
 import { InviteForm } from "@/components/invite-form";
 import { Faq } from "@/components/faq";
 import { AppJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
@@ -40,13 +42,8 @@ const CONCERNS = [
   { key: "darkCircles", value: 33, lo: 31, hi: 34, x: 61, y: 16, img: "/products/caffeine-eye-serum.jpg" },
 ] as const;
 
-// one read, in the order the app runs it (scrollytelling steps)
-const STEPS = [
-  { key: "selfie", icon: "i-camera" },
-  { key: "readings", icon: "i-read" },
-  { key: "routine", icon: "i-list-checks" },
-  { key: "check", icon: "i-barcode" },
-] as const;
+// one read, in the order the app runs it: the layers of the opening scene, top to bottom
+const STEPS = [{ key: "selfie" }, { key: "readings" }, { key: "routine" }, { key: "check" }] as const;
 
 const TRUST = [
   { key: "consent", icon: "i-person-check" },
@@ -81,11 +78,12 @@ export default async function Home({ params }: Params) {
   const t = await getTranslations("HomePage");
   const h = await getTranslations("HowItWorksPage");
   const d = await getTranslations("DataPage");
-  const pr = await getTranslations("PricingPage");
-  const nav = await getTranslations("NavBar");
+  const sample = await getTranslations("SamplePage");
   const invite = await inviteStrings();
 
   const concerns = CONCERNS.map((c) => ({ key: c.key, name: t(`sheet.concerns.${c.key}`), value: c.value, lo: c.lo, hi: c.hi }));
+  // the readings after the four on the phone's cards
+  const more = SAMPLE_READ.slice(CONCERNS.length).flatMap((r) => (r.value === null ? [] : [{ name: sample(`readings.${r.key}.name`), value: r.value }]));
   const labels: Record<string, LabelData> = Object.fromEntries(
     CONCERNS.map((c) => {
       const p = (k: string) => t(`label.products.${c.key}.${k}`);
@@ -114,125 +112,136 @@ export default async function Home({ params }: Params) {
     title: t(`check.items.${c.key}.title`),
     text: t(`check.items.${c.key}.text`),
   }));
-  // answered elsewhere on the page are left out: the photo (bento), ranking (independence), scan time (steps)
-  const faq = ["q1", "q5", "q6", "q7", "q8"].map((k) => ({ q: t(`faq.items.${k}.q`), a: t(`faq.items.${k}.a`) }));
+  // what people ask before leaving an address, in that order; ranking (independence) and scan time (steps) are
+  // answered above
+  const faq = ["q1", "q7", "refund", "photo", "tone", "q5", "q6", "q8"].map((k) => ({ q: t(`faq.items.${k}.q`), a: t(`faq.items.${k}.a`) }));
+
+  const person = { src: "/hero-section/young-woman-taking-selfie.webp", alt: h("steps.selfie.imageAlt") };
+  const phoneCheck = { img: CHECKS[0].img, name: checks[0].name, meta: checks[0].meta, title: checks[0].title, text: checks[0].text };
+  const phoneStrings = { selfie: t("hero.phone.selfie"), product: t("hero.phone.product"), gate: t("hero.phone.gate"), title: t("sheet.title"), meta: t("sheet.meta"), agree: t("sheet.agree"), shown: t("sheet.shown"), quality: t("sheet.quality"), shutter: t("hero.phone.shutter") };
 
   return (
     <>
       <AppJsonLd locale={locale} />
 
-      {/* 1 + 2. The hero and the read, as one scene: the app on a phone in the middle of interactive cards
-          (the reference the owner chose), then the same phone travels the whole page with the reader, to the
-          closing invite: beside the four steps of a read, then each section in turn, turning to show the next
-          screen and changing size (gsap.com/scroll: something always follows you). Every section leaves it a
-          lane on the right ([data-lane]), so it never passes over what you are reading. */}
+      {/* 1 + 2. The hero and the read, as one scene (after MotionSites' Emberbun: one object that opens into
+          labelled layers as you scroll). The phone stands in daylight between the promise and its proof; the
+          scroll tilts it and lifts its screens apart, one per step of a read, then closes it again, and the same
+          phone travels on down the page to the closing invite. The timeline is lib/story.ts. Without it (reduced
+          motion, no script) the hero stands still and the four steps are a plain list with their visuals. */}
       <div data-follow="">
-        <HeroMotion className="relative pt-4 md:pt-6">
-          <HeroCollage
-            copy={
-              <div className="c-card p-7 sm:p-8">
-                <p className="eyebrow" data-hero-fade="">
-                  <span className="eb-ic" aria-hidden="true">
-                    <Icon name="i-vistasy" className="ico" />
-                  </span>
-                  {t("hero.eyebrow")}
-                </p>
-                <Split as="h1" intro text={t("hero.title")} className="text-display mt-5" />
-                <p className="mt-4 text-ink-2" data-hero-fade="">
-                  {t("hero.lede")}
-                </p>
-                <div className="mt-6" data-hero-fade="1">
-                  <InviteForm strings={invite} stacked icon />
-                </div>
-                <ul className="mt-5 flex flex-wrap items-center gap-2" data-hero-fade="2">
-                  <li className="fact-chip">
-                    <Icon name="i-check" className="ico" />
-                    {t("hero.chips.free")}
-                  </li>
-                  <li className="fact-chip">
-                    <Icon name="i-shield-check" className="ico" />
-                    {t("hero.chips.photo")}
-                  </li>
-                  <li className="ml-1">
-                    <Link href="/your-data" className="link text-small">
-                      {t("dataLink")}
-                    </Link>
-                  </li>
-                </ul>
+        <HeroMotion className="story" data-story="">
+          <div className="story-bg" data-story-bg="" aria-hidden="true">
+            <span className="story-window" />
+          </div>
+          <div className="story-a" data-story-a="">
+            <div className="story-lead" data-story-rise="">
+              <p className="eyebrow" data-hero-fade="">
+                <span className="eb-ic" aria-hidden="true">
+                  <Icon name="i-vistasy" className="ico" />
+                </span>
+                {t("hero.eyebrow")}
+              </p>
+              <Split as="h1" intro text={t("hero.title")} className="story-h1 mt-5" />
+              <div className="mt-7" data-hero-fade="1">
+                <InviteForm strings={invite} stacked icon />
               </div>
-            }
-            phone={
-              <Phone
-                person={{ src: "/hero-section/young-woman-taking-selfie.webp", alt: h("steps.selfie.imageAlt") }}
-                readings={concerns}
-                label={labels.texture}
-                check={{ img: CHECKS[0].img, name: checks[0].name, meta: checks[0].meta, title: checks[0].title, text: checks[0].text }}
-                s={{ selfie: t("hero.phone.selfie"), product: t("hero.phone.product"), gate: t("hero.phone.gate"), title: t("sheet.title"), meta: t("sheet.meta"), agree: t("sheet.agree"), shown: t("sheet.shown"), quality: t("sheet.quality"), shutter: t("hero.phone.shutter") }}
-              />
-            }
-            products={checks.map((c) => ({ key: c.key, img: c.img, name: c.name, meta: c.meta, kind: c.kind, title: c.title }))}
-            readings={concerns}
-            s={{
-              check: t("hero.cards.check"), save: t("hero.cards.save"), saved: t("hero.cards.saved"), next: t("hero.cards.next"), range: t.raw("sheet.range") as string,
-              monthly: t("hero.cards.monthly"), yearly: t("hero.cards.yearly"), monthPrice: pr("people.premium.priceMonthly"), perMonth: pr("perMonth"), yearPrice: t("hero.cards.yearPrice"), perYear: t("hero.cards.perYear"),
-              premium: t("hero.cards.premium"), consent: t("hero.cards.consent"), keep: h("steps.consent.keep"), del: h("steps.consent.delete"), ask: t("hero.cards.ask"), grades: t("hero.cards.grades"),
-              gradeText: { a: t("bento.evidence.a"), b: t("bento.evidence.b"), c: t("bento.evidence.c") }, gate: [t("plan.gate.light"), t("plan.gate.pose"), t("plan.gate.focus")], quality: t("sheet.quality"), again: t("hero.cards.again"),
-              free: t("hero.chips.free"), freeLink: nav("pricing"), retailTitle: t("retailers.title"), retailCta: nav("ctaRetail"),
-              faq: ["q1", "q5", "q8"].map((k) => ({ q: t(`faq.items.${k}.q`), a: t(`faq.items.${k}.a`) })),
-              before: h("steps.progress.before"), after: h("steps.progress.after"), sample: h("steps.progress.example"), compare: t("hero.cards.compare"), deck: t("hero.cards.deck"), nextProduct: t("hero.cards.nextProduct"),
-            }}
-          />
-        </HeroMotion>
-
-        <section aria-labelledby="plan-h" className="follow-steps" data-journey="" data-journey-size="1" data-journey-from="0" data-journey-end="top 80%">
-          <div className="wrap relative pt-[var(--space-tight)] pb-[var(--space-tight)]">
-            <span className="lane-mark half" data-lane="" aria-hidden="true" />
-            <div className="lg:w-1/2 lg:pr-10">
-              <Split id="plan-h" text={t("plan.title")} className="text-display max-w-[15ch]" />
-              <MetallicLink href="/how-it-works" className="mt-6">
-                {t("plan.more")}
-                <Icon name="i-arrow-right" className="ico" />
-              </MetallicLink>
             </div>
-            <div data-follow-steps="" data-stack="" className="stack mt-10 lg:w-1/2 lg:pr-10">
-              {STEPS.map((s, i) => (
-                <article key={s.key} data-follow-step="" className="stack-card s2 p-7 sm:p-8">
-                  <span className="flex items-center gap-3">
-                    <span className="tnum grid h-9 w-9 place-items-center rounded-full bg-shell text-micro font-semibold text-on-shell">0{i + 1}</span>
-                    <Icon name={s.icon} className="ico h-5 w-5 text-ink-2" />
-                  </span>
-                  <h3 className="text-headline mt-5 max-w-[18ch]">{t(`plan.steps.${s.key}.title`)}</h3>
-                  <p className="mt-3 max-w-[44ch] text-ink-2">{t(`plan.steps.${s.key}.text`)}</p>
-                  <div className="follow-inline mt-6">
-                    {s.key === "selfie" && (
-                      <ul className="flex flex-wrap gap-2">
-                        {[t("plan.gate.light"), t("plan.gate.pose"), t("plan.gate.focus")].map((g) => (
-                          <li key={g} className="v-tag ok">
-                            <Icon name="i-check" />
-                            {g}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {s.key === "readings" && <Readings items={concerns.map((c) => ({ name: c.name, value: c.value }))} agree={t("sheet.agree")} of100={t("sheet.of100")} />}
-                    {s.key === "routine" && (
-                      <div className="max-w-[320px]">
-                        <DispensingLabel data={labels.texture} className="sheet-lift" />
-                      </div>
-                    )}
-                    {s.key === "check" && <VerdictBand kind="caution" title={checks[0].title} text={checks[0].text} />}
-                  </div>
-                </article>
-              ))}
+            <div className="story-side" data-story-rise="">
+              <p className="text-display" data-hero-fade="1">
+                {t("hero.side.title")}
+              </p>
+              <p className="mt-5 text-ink-2" data-hero-fade="1">
+                {t("hero.side.text")}
+              </p>
+              <ul className="mt-6 flex flex-wrap items-center gap-2" data-hero-fade="2">
+                <li className="fact-chip">
+                  <Icon name="i-check" className="ico" />
+                  {t("hero.chips.free")}
+                </li>
+                <li className="fact-chip">
+                  <Icon name="i-shield-check" className="ico" />
+                  {t("hero.chips.photo")}
+                </li>
+                <li>
+                  <Link href="/your-data" className="link text-small">
+                    {t("dataLink")}
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
-        </section>
+
+          <div className="story-slot">
+            <div className="story-scene" data-story-scene="">
+              <div className="follow-phone" data-follow-phone="">
+                <div data-follow-inner="">
+                  <div className="story-rig" data-story-rig="">
+                    <span className="story-slab" aria-hidden="true" />
+                    <Phone person={person} readings={concerns} more={more} label={labels.texture} check={phoneCheck} s={phoneStrings} />
+                    <PhoneLayers person={person} readings={concerns} more={more} label={labels.texture} s={phoneStrings} />
+                  </div>
+                </div>
+              </div>
+              <div className="story-b" data-story-b="" role="group" aria-labelledby="plan-h">
+                <div className="story-head" data-story-head="">
+                  <h2 id="plan-h" className="text-display">
+                    {t("plan.title")}
+                  </h2>
+                  <MetallicLink href="/how-it-works" className="story-more mt-6">
+                    {t("plan.more")}
+                    <Icon name="i-arrow-right" className="ico" />
+                  </MetallicLink>
+                </div>
+                <ol className="story-labels">
+                  {STEPS.map((step, i) => (
+                    <li key={step.key} className="story-label" data-story-label={step.key}>
+                      <i className="lab-line" aria-hidden="true" />
+                      <div className="lab-body">
+                        <h3 className="lab-title">
+                          <span className="lab-n tnum" aria-hidden="true">
+                            {i + 1}
+                          </span>
+                          {t(`plan.steps.${step.key}.title`)}
+                        </h3>
+                        <p className="lab-text">{t(`plan.steps.${step.key}.text`)}</p>
+                        <div className="lab-visual">
+                          {step.key === "selfie" && (
+                            <ul className="flex flex-wrap gap-2">
+                              {[t("plan.gate.light"), t("plan.gate.pose"), t("plan.gate.focus")].map((g) => (
+                                <li key={g} className="v-tag ok">
+                                  <Icon name="i-check" />
+                                  {g}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {step.key === "readings" && <Readings items={concerns.map((c) => ({ name: c.name, value: c.value }))} agree={t("sheet.agree")} of100={t("sheet.of100")} />}
+                          {step.key === "routine" && (
+                            <div className="max-w-[320px]">
+                              <DispensingLabel data={labels.texture} className="sheet-lift" />
+                            </div>
+                          )}
+                          {step.key === "check" && <VerdictBand kind="caution" title={checks[0].title} text={checks[0].text} />}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </HeroMotion>
       </div>
 
       {/* 3. What one read gives you: a bento anchored by the live product check (Magic UI bento anatomy) */}
       <section aria-labelledby="get-h" className="band" data-journey="" data-journey-size="0.86" data-journey-panel="1" data-journey-turn="">
         <div className="wrap lane-r relative py-[var(--space-section)]">
           <span className="lane-mark" data-lane="" aria-hidden="true" />
+          {/* the partners, first thing under the opening; inside the lane, so the travelling phone never covers them */}
+          <div role="group" aria-label={t("partnersTitle")} className="mb-[var(--space-tight)]">
+            <LogoCloud title={t("partnersTitle")} />
+          </div>
           <Split id="get-h" text={t("bento.title")} className="text-display max-w-[15ch]" />
           <div className="bento mt-12 grid gap-5 md:mt-16 lg:grid-cols-12 lg:gap-6">
             <div className="lg:col-span-7 lg:row-span-2" data-reveal="lift">
@@ -272,17 +281,43 @@ export default async function Home({ params }: Params) {
                 </div>
                 <h3 className="text-title mt-5">{h("steps.progress.title")}</h3>
                 <p className="mt-2 text-small text-ink-2">{h("steps.progress.text")}</p>
-                <div className="mt-auto grid grid-cols-2 gap-5 pt-6">
-                  <div>
-                    <p className="text-micro text-ink-3">{h("steps.progress.before")}</p>
-                    <Readings className="mt-1" items={[{ name: concerns[0].name, value: 51 }]} of100={t("sheet.of100")} />
-                  </div>
-                  <div>
-                    <p className="text-micro text-ink-3">{h("steps.progress.after")}</p>
-                    <Readings className="mt-1" items={[{ name: concerns[0].name, value: 41 }]} of100={t("sheet.of100")} />
-                  </div>
+                <div className="mt-auto pt-6">
+                  <ProgressCompare
+                    rows={[
+                      { name: concerns[0].name, before: 51, after: 41 },
+                      { name: concerns[2].name, before: 38, after: 29 },
+                    ]}
+                    s={{ before: h("steps.progress.before"), after: t("bento.week8"), sample: h("steps.progress.example"), compare: t("hero.cards.compare") }}
+                  />
                 </div>
-                <p className="mt-3 text-micro text-ink-3">{h("steps.progress.example")}</p>
+              </article>
+            </div>
+            <div className="lg:col-span-12" data-reveal="lift">
+              <article className="all-card s2 lift p-6 sm:p-8">
+                <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+                  <h3 className="text-headline max-w-[18ch]">{t("bento.all.title")}</h3>
+                  <span className="v-tag cross">{t("bento.all.top")}</span>
+                </div>
+                <ul className="all-reads mt-8" data-meters="">
+                  {SAMPLE_READ.map((r, i) => (
+                    <li key={r.key} data-free={i < FREE_READINGS ? "" : undefined}>
+                      <span className="block text-[0.8125rem] font-medium">{sample(`readings.${r.key}.name`)}</span>
+                      <span className="mt-1.5 flex items-center gap-2.5">
+                        <span className="meter !h-1.5 flex-1" style={{ "--v": (r.value ?? 0) / 100 } as React.CSSProperties}>
+                          {r.value !== null && <i />}
+                        </span>
+                        <span className={r.value === null ? "text-micro text-ink-3" : "w-[2ch] text-right font-mono text-small font-medium"}>{r.value ?? sample("unread")}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                  <Link href="/sample-read" className="link-arrow">
+                    <span>{t("bento.all.link")}</span>
+                    <Icon name="i-arrow-right" />
+                  </Link>
+                  <p className="text-micro text-ink-3">{sample("sample")}</p>
+                </div>
               </article>
             </div>
             <div className="lg:col-span-5" data-reveal="lift">
@@ -290,18 +325,8 @@ export default async function Home({ params }: Params) {
                 <Icon name="i-chat-teardrop-text" className="ico h-6 w-6 text-ink-2" />
                 <h3 className="text-title mt-5 max-w-[22ch]">{t("bento.sarah.title")}</h3>
                 <p className="mt-2 text-small text-ink-2">{d("rows.sarah.text")}</p>
-                <div className="mt-auto flex items-end gap-3 pt-6">
-                  <span aria-hidden="true" className="grid h-9 w-9 flex-none place-items-center rounded-full bg-shell text-micro font-medium text-on-shell">
-                    S
-                  </span>
-                  <p className="bubble" data-typing="">
-                    <span className="bubble-dots" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="bubble-text">{t("bento.sarah.say")}</span>
-                  </p>
+                <div className="mt-auto pt-6">
+                  <AskSarah items={(["score", "why", "future"] as const).map((k) => ({ q: t(`bento.sarah.ask.${k}.q`), a: t(`bento.sarah.ask.${k}.a`) }))} group={t("hero.cards.ask")} note={t("bento.sarah.sample")} />
                 </div>
               </article>
             </div>
@@ -430,13 +455,6 @@ export default async function Home({ params }: Params) {
           <ContactReveal href="/retailers" className="flex-none">
             {t("retailers.cta")}
           </ContactReveal>
-        </div>
-      </section>
-
-      {/* 8. Partners: a slow marquee, out of the hero sequence until the owner words the relationship */}
-      <section aria-label={t("partnersTitle")}>
-        <div className="wrap py-14">
-          <LogoCloud title={t("partnersTitle")} />
         </div>
       </section>
     </>

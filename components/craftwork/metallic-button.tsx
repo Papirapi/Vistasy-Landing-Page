@@ -49,6 +49,8 @@ export function MetallicLink({ href, size = "md", className, children }: { href:
       href={href}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
+      // set here as motion sets it for whileTap, so the markup is the same with and without reduced motion
+      tabIndex={0}
       whileTap={reduce ? undefined : { scale: 0.93 }}
       whileHover={reduce || !canHover ? undefined : { scale: 1.02 }}
       transition={SPRING_PRESS}
@@ -74,6 +76,8 @@ export function MetallicButton({ onClick, pressed, size = "md", className, child
       onClick={onClick}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
+      // set here as motion sets it for whileTap, so the markup is the same with and without reduced motion
+      tabIndex={0}
       whileTap={reduce ? undefined : { scale: 0.93 }}
       whileHover={reduce || !canHover ? undefined : { scale: 1.02 }}
       transition={SPRING_PRESS}

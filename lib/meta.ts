@@ -11,10 +11,10 @@ export const OG_IMAGE = { url: `${BASE}/og-image.png`, width: 1200, height: 630,
 export async function pageMeta(locale: string, key: string, path: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: `Metadata.${key}` });
   const url = `${BASE}/${locale}${path}`;
-  // the tab shows "VISTASY" alone on the home page (the owner's choice); shares and previews get the full title
+  // the home title leads with the name, so the tab still reads VISTASY, then says what it is for search results
   const full = key === "home" ? `VISTASY · ${t("title")}` : `${t("title")} · VISTASY`;
   return {
-    title: key === "home" ? { absolute: "VISTASY" } : t("title"),
+    title: key === "home" ? { absolute: full } : t("title"),
     description: t("description"),
     alternates: {
       canonical: url,

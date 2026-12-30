@@ -261,6 +261,12 @@ export default async function HowItWorks({ params }: Params) {
                         {t(`steps.${s.key}.title`)}
                       </h3>
                       <p className="mt-3 text-small text-ink-2">{t(`steps.${s.key}.text`)}</p>
+                      {s.key === "readings" && (
+                        <Link href="/sample-read" className="link-arrow mt-5 self-start text-small">
+                          <span>{h("bento.all.link")}</span>
+                          <Icon name="i-arrow-right" />
+                        </Link>
+                      )}
                     </div>
                     <div data-shot="" className="how-shot relative flex flex-1 items-center justify-center p-5 sm:p-6">
                       {artefacts[s.key]}

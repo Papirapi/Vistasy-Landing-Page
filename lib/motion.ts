@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { CustomEase } from "gsap/CustomEase";
+import { initStory } from "@/lib/story";
 
 declare global {
   interface Window {
@@ -82,6 +83,10 @@ export function initMotion(): () => void {
         document.documentElement.classList.add("follow-on");
         cleanups.push(() => document.documentElement.classList.remove("follow-on"));
       }
+      // the opening scene (the phone opens into its layers) changes the layout too, and tells the journey which
+      // screen the phone shows while it runs
+      const story = initStory({ wide: followOn, navH });
+      if (story) cleanups.push(story.cleanup);
 
       // 1. headings rise word by word through a mask (masked-reveal: 82%, 0.8s, 0.035s per word)
       gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
@@ -194,8 +199,8 @@ export function initMotion(): () => void {
       scrolly(wide || !!smoother);
 
       // 6b. the journey (gsap.com/scroll: something always follows you). The hero's phone is pinned from the
-      //     hero to the closing invite and travels with the reader: it glides beside the four steps (its screen
-      //     follows the step being read), then each section turns it on its axis to show the next screen
+      //     hero to the closing invite and travels with the reader: the opening scene plays on it first
+      //     (lib/story.ts, on a layer inside it), then each section turns it on its axis to show the next screen
       //     ([data-journey-turn]: edge-on at the middle of the turn, where the screen changes) and sets its size
       //     in that section's lane ([data-lane], always on the right, so it never crosses what is being read),
       //     until it lands in the invite panel ([data-dock]) and leaves with it. One pose function drives it from
@@ -205,12 +210,9 @@ export function initMotion(): () => void {
         document.querySelectorAll<HTMLElement>("[data-follow]").forEach((scope) => {
           const phone = scope.querySelector<HTMLElement>("[data-follow-phone]");
           const inner = scope.querySelector<HTMLElement>("[data-follow-inner]");
-          const list = scope.querySelector<HTMLElement>("[data-follow-steps]");
           const dock = document.querySelector<HTMLElement>("[data-dock]");
-          if (!phone || !inner || !list || !dock) return;
+          if (!phone || !inner || !dock) return;
           const panels = gsap.utils.toArray<HTMLElement>(phone.querySelectorAll("[data-follow-panel]"));
-          const cards = gsap.utils.toArray<HTMLElement>(list.querySelectorAll("[data-follow-step]"));
-          const n = Math.min(cards.length, panels.length);
           let on = 0;
           const show = (i: number) => {
             if (i === on) return;
@@ -219,9 +221,8 @@ export function initMotion(): () => void {
           };
           // where the screen changes, as scroll positions: read from the position like the pose, so a long jump
           // (back to the top, a link) always lands on the right screen
-          const marks: { at: () => number; panel: number }[] = [];
-          const top = navH() + 20;
-          ScrollTrigger.create({ trigger: phone, start: `top ${top}`, endTrigger: dock, end: "center center", pin: true, pinSpacing: false });
+          const marks: { at: () => number; panel: number }[] = [...(story?.marks ?? [])];
+          ScrollTrigger.create({ trigger: phone, start: 0, endTrigger: dock, end: "center center", pin: true, pinSpacing: false });
 
           type Pose = { cx: number; cy: number; s: number };
           const W = () => inner.offsetWidth;
@@ -247,22 +248,17 @@ export function initMotion(): () => void {
           const stations = gsap.utils.toArray<HTMLElement>("[data-journey]").map((sec) => {
             const lane = sec.querySelector<HTMLElement>("[data-lane]");
             const docked = sec.contains(dock);
-            // the flight into this station: from its first edge entering the screen to its arrival. The first
-            // leaves as soon as the reader scrolls, while the hero's cards disperse, so it never crosses the steps.
+            // the flight into this station: from its first edge entering the screen to its arrival
             const flight = docked
               ? ScrollTrigger.create({ trigger: sec, start: "top bottom", endTrigger: dock, end: "center center" })
-              : ScrollTrigger.create({ trigger: sec, start: sec.dataset.journeyFrom === "0" ? 0 : "top bottom", end: sec.dataset.journeyEnd || "top 30%" });
+              : ScrollTrigger.create({ trigger: sec, start: "top bottom", end: "top 30%" });
             const size = Number(sec.dataset.journeySize) || 0.8;
             const pose = (): Pose => (docked ? dockPose() : lane ? lanePose(lane, size) : home());
             const panel = sec.dataset.journeyPanel === undefined ? undefined : Number(sec.dataset.journeyPanel);
             return { sec, flight, pose, panel, turn: sec.dataset.journeyTurn !== undefined };
           });
 
-          // the screen: each step card switches it as it comes in to land, each later station on arrival
-          cards.slice(0, n).forEach((card, i) => {
-            const st = ScrollTrigger.create({ trigger: card, start: `top ${navH() + 40 + i * 16 + 240}` });
-            marks.push({ at: () => st.start, panel: i });
-          });
+          // the screen each later station shows, from the middle of the flight into it
           stations.forEach((st) => {
             if (st.panel !== undefined) marks.push({ at: () => (st.flight.start + st.flight.end) / 2, panel: Math.min(st.panel, panels.length - 1) });
           });
@@ -308,9 +304,6 @@ export function initMotion(): () => void {
           const drive = (self: ScrollTrigger) => place(self.start + (self.end - self.start) * self.progress);
           ScrollTrigger.create({ start: 0, endTrigger: dock, end: "center center", onUpdate: drive, onRefresh: drive });
 
-          gsap.utils.toArray<HTMLElement>(scope.querySelectorAll("[data-collage-col]")).forEach((col, k) =>
-            gsap.to(col, { y: -60 - k * 40, scale: 0.92, opacity: 0, ease: "none", scrollTrigger: { trigger: scope, start: `top ${top}`, end: () => `+=${window.innerHeight * 0.45}`, scrub: 0.6 } })
-          );
           cleanups.push(() => {
             window.clearTimeout(rest);
             inner.style.willChange = "";

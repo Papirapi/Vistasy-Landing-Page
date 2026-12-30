@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMeta } from "@/lib/meta";
 import { Split } from "@/components/split";
 import { Pricing, type Amount, type Billing, type Plan } from "@/components/pricing/pricing";
+import type { EstimateStrings } from "@/components/pricing/retail-estimate";
 import { Faq } from "@/components/faq";
 import { FaqJsonLd, PageJsonLd, AppJsonLd } from "@/components/seo/json-ld";
 import { inviteStrings } from "@/lib/invite-strings";
@@ -94,6 +95,8 @@ export default async function PricingPage({ params }: Params) {
             plans: retail,
             pilot: { title: t("retailers.pilotTitle"), terms: PILOT_TERMS.map((k) => ({ key: k, text: t(`retailers.pilotTerms.${k}`) })) },
             cta: t("retailers.cta"),
+            // raw: the {slots} are filled in the browser as the slider moves
+            estimate: Object.fromEntries((["title", "scans", "on", "flat", "extra", "switch", "more", "cta"] as const).map((k) => [k, t.raw(`retailers.estimate.${k}`)])) as EstimateStrings,
           }}
           faq={{ title: t("faq.title"), people: <Faq items={faq(["q1", "q2"])} />, retailers: <Faq items={faq(["q3", "q4"])} /> }}
         />
