@@ -16,8 +16,9 @@ import { cn } from "@/lib/utils";
 export type PhoneReading = { key: string; name: string; value: number; lo: number; hi: number };
 type PhoneMore = { name: string; value: number }[];
 // shutter: HomePage.hero.phone.shutter ("Take the photo"), the shutter button's name; until the page passes
-// it, the button is named after what it plays, the sample read (sheet.title)
-export type PhoneStrings = { selfie: string; product: string; gate: string; title: string; meta: string; agree: string; shown: string; quality: string; shutter?: string };
+// it, the button is named after what it plays, the sample read (sheet.title). tap: HomePage.hero.phone.tap
+// ("Tap to scan"), the line under the resting shutter, so a reader knows the phone can be tried
+export type PhoneStrings = { selfie: string; product: string; gate: string; title: string; meta: string; agree: string; shown: string; quality: string; shutter?: string; tap?: string };
 
 export type PhoneCheck = { img: string; name: string; meta: string; title: string; text: string };
 
@@ -195,7 +196,7 @@ export function Phone({ person, readings, more, label, check, s }: { person: { s
   };
 
   const messages =
-    mode === "selfie" ? { idle: s.meta, scanning: s.gate, success: s.quality, error: s.gate } : { idle: check.name, scanning: s.gate, success: check.name, error: s.gate };
+    mode === "selfie" ? { idle: s.tap ?? s.meta, scanning: s.gate, success: s.quality, error: s.gate } : { idle: check.name, scanning: s.gate, success: check.name, error: s.gate };
 
   return (
     <Iphone
@@ -228,7 +229,7 @@ export function Phone({ person, readings, more, label, check, s }: { person: { s
       </span>
 
       {/* 0: the camera */}
-      <div ref={camRef} className="phone-panel" data-follow-panel="" data-on="true">
+      <div ref={camRef} className="phone-panel" data-follow-panel="" data-on="true" data-hint={tapped ? undefined : ""}>
         {/* the camera's backdrop: lavender light in CSS (the WebGL liquid left see-through patches over the dark
             camera on some graphics cards, read as black blots); one slow drift, still under reduced motion */}
         <span className="cam-backdrop" aria-hidden="true" />

@@ -95,7 +95,7 @@
       "lede": "Un selfie à la lumière du jour vous donne seize lectures de la peau, une routine choisie selon les preuves par ingrédient, et un verdict sur n'importe quel produit avant de l'acheter. Jamais classé par marque.",
       "side": {
         "title": "Jamais classé par marque.",
-        "text": "Un selfie à la lumière du jour devient seize lectures de votre peau. Gratuit\u00a0: votre résultat global, vos trois préoccupations principales et la vérification de produit. Premium\u00a0: chaque lecture et votre routine complète."
+        "text": "Un selfie. Seize lectures de votre peau. Les trois premières et la vérification de produit sont gratuites."
       },
       "note": "Commencez gratuitement, sans période d'essai : votre résultat global et vos trois préoccupations principales. Votre photo peut être supprimée dès qu'elle est analysée.",
       "eyebrow": "Avant-première sur invitation",
@@ -107,7 +107,8 @@
         "selfie": "Selfie",
         "product": "Produit",
         "gate": "Ne bougez pas, contrôle de la lumière",
-        "shutter": "Prendre la photo"
+        "shutter": "Prendre la photo",
+        "tap": "Appuyez pour scanner"
       },
       "cards": {
         "check": "Vérifier",
@@ -206,19 +207,19 @@
       "steps": {
         "selfie": {
           "title": "Un selfie à la lumière du jour",
-          "text": "Une photo à la lumière du jour, dont l'éclairage, la pose et la netteté sont vérifiés avant la lecture. Environ 30\u00a0secondes."
+          "text": "Éclairage, pose et netteté vérifiés avant la lecture. Environ 30\u00a0secondes."
         },
         "readings": {
           "title": "Seize lectures",
-          "text": "Seize préoccupations, chacune notée trois fois, pour savoir quelle confiance accorder à chacune."
+          "text": "Chacune notée trois fois, pour savoir quelle confiance lui accorder."
         },
         "routine": {
           "title": "Une routine selon les preuves",
-          "text": "Des produits choisis pour ce que leurs ingrédients ont démontré, à la dose dont votre peau a besoin."
+          "text": "Choisis pour ce que font leurs ingrédients, à la dose dont votre peau a besoin."
         },
         "check": {
           "title": "N'importe quel produit, vérifié",
-          "text": "Code-barres ou photo de l'étiquette. Convient, neutre ou prudence, avec les raisons et les conflits avec ce que vous possédez."
+          "text": "Code-barres ou photo de l'étiquette\u00a0: convient, neutre ou prudence, avec la raison."
         }
       },
       "gate": {
@@ -256,12 +257,26 @@
     "independence": {
       "title": "Classé par ingrédients et par preuves. Jamais par marque.",
       "intro": "Quatre règles gardent chaque recommandation centrée sur votre peau, et rien d'autre.",
-      "i1": "Le classement n'est jamais à vendre. Les marques ne peuvent pas nous payer et il n'y a pas de publicité. Certains liens vers des boutiques peuvent nous rapporter une commission\u00a0; elle ne décide jamais de ce que nous recommandons.",
-      "i2": "Le catalogue d'un magasin s'applique après le classement, seulement pour montrer ce qui est en stock. Le personnel ne peut pas réordonner les résultats.",
-      "i3": "Une mise en garde, un conflit ou une note de preuve ne peut être ni retiré ni adouci sur demande.",
+      "rules": {
+        "sale": {
+          "head": "Le classement n'est jamais à vendre.",
+          "text": "Les marques ne peuvent pas nous payer et il n'y a pas de publicité."
+        },
+        "stores": {
+          "head": "Aucun magasin ne peut réordonner les résultats.",
+          "text": "Le catalogue d'un magasin s'applique après le classement, seulement pour montrer ce qui est en stock. Le personnel ne peut pas réordonner les résultats."
+        },
+        "cautions": {
+          "head": "Aucune mise en garde ne peut être adoucie.",
+          "text": "Une mise en garde, un conflit ou une note de preuve ne peut être ni retiré ni adouci sur demande."
+        },
+        "grades": {
+          "head": "Chaque ingrédient est noté."
+        }
+      },
+      "disclosure": "Certains liens vers des boutiques peuvent nous rapporter une commission\u00a0; elle ne décide jamais de ce que nous recommandons.",
       "linkHow": "Comment nous restons indépendants",
-      "linkMethod": "Méthodologie",
-      "i4": "Chaque ingrédient est noté pour chaque préoccupation\u00a0: A pour des essais randomisés chez l'humain, B pour des études humaines plus petites, C pour des preuves de laboratoire ou anecdotiques."
+      "linkMethod": "Méthodologie"
     },
     "trust": {
       "title": "Votre photo, votre choix.",
@@ -324,7 +339,6 @@
     "bento": {
       "title": "Ce qu'une lecture vous apporte.",
       "evidence": {
-        "title": "Des preuves notées",
         "text": "Chaque ingrédient est noté pour chaque préoccupation selon les preuves qui le soutiennent.",
         "a": "Essais randomisés chez l'humain",
         "b": "Études humaines plus petites",
@@ -352,7 +366,8 @@
       "all": {
         "title": "Les seize, en un seul selfie",
         "link": "Voir l'exemple complet",
-        "top": "Trois premières gratuites"
+        "top": "Trois premières gratuites",
+        "group": "Choisissez une lecture"
       }
     },
     "highlight": {

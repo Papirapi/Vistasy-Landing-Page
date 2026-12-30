@@ -73,6 +73,8 @@ export function AskSarah({ items, group, note }: { items: { q: string; a: string
         </div>
       </div>
       <p className="mt-3 text-micro text-ink-3">{note}</p>
+      {/* the answers not on screen, in the page for readers that never tap (search engines, assistants) */}
+      <div hidden>{items.map((f, k) => k !== q && <p key={f.q}>{f.a}</p>)}</div>
     </div>
   );
 }

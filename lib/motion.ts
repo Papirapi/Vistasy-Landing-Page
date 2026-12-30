@@ -313,26 +313,7 @@ export function initMotion(): () => void {
           });
         });
 
-      // 7. stacking cards (GSAP showcase pattern): each card pins a little lower than the last and
-      //    settles back (scale) as the next one slides over it. Wide screens only; phones get a list.
-      if (wide)
-        gsap.utils.toArray<HTMLElement>("[data-stack]").forEach((stack) => {
-          const cards = gsap.utils.toArray<HTMLElement>(stack.querySelectorAll(".stack-card"));
-          const last = cards[cards.length - 1];
-          // every pin releases together when the last card lands in its slot, leaving a clean staircase;
-          // the section's intro ([data-stack-aside]) stays anchored beside the stack for the same span
-          const lastTop = navH() + 40 + (cards.length - 1) * 16;
-          const aside = stack.parentElement?.querySelector<HTMLElement>("[data-stack-aside]");
-          if (aside && !followOn) ScrollTrigger.create({ trigger: aside, start: `top ${navH() + 40}`, endTrigger: last, end: `top ${lastTop}`, pin: true, pinSpacing: false });
-          cards.forEach((card, i) => {
-            if (card === last) return;
-            const top = navH() + 40 + i * 16;
-            ScrollTrigger.create({ trigger: card, start: `top ${top}`, endTrigger: last, end: `top ${lastTop}`, pin: true, pinSpacing: false });
-            gsap.to(card, { scale: 0.94, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: `top ${top + 16}`, scrub: true } });
-          });
-        });
-
-      // 8. horizontal journey: pin the section and scrub the track sideways; a bar shows the progress.
+      // 7. horizontal journey: pin the section and scrub the track sideways; a bar shows the progress.
       //    Phones and reduced motion keep native horizontal scrolling with snap points.
       if (wide)
         gsap.utils.toArray<HTMLElement>("[data-hscroll]").forEach((sec) => {
@@ -349,7 +330,7 @@ export function initMotion(): () => void {
           cleanups.push(() => sec.removeAttribute("data-pinned"));
         });
 
-      // 9. tilt (beui tilt-card anatomy): elevated objects lean toward a fine pointer, at most a few degrees
+      // 8. tilt (beui tilt-card anatomy): elevated objects lean toward a fine pointer, at most a few degrees
       if (fine)
         gsap.utils.toArray<HTMLElement>("[data-tilt]").forEach((el) => {
           const max = Number(el.dataset.tilt) || 5;

@@ -59,6 +59,8 @@ export function VerdictDemo({ items, group, how, bare }: { items: CheckItem[]; g
         <Icon name="i-barcode" className="ico h-4 w-4" />
         {how}
       </p>
+      {/* the verdicts not on screen, in the page for readers that never tap (search engines, assistants) */}
+      <div hidden>{items.map((i) => i.key !== key && <p key={i.key}>{`${i.name}: ${i.title}. ${i.text}`}</p>)}</div>
     </div>
   );
 }

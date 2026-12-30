@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 // first scan muted, so dragging the handle shows each value and its meter move. Sample values.
 export function ProgressCompare({ rows, s }: { rows: { name: string; before: number; after: number }[]; s: { before: string; after: string; sample: string; compare: string } }) {
   const panel = (side: "before" | "after") => (
-    <div className={cn("flex h-full flex-col justify-end px-5 pb-2 pt-11", side === "before" ? "cw-compare-before bg-sheet-3" : "bg-sheet-2")}>
+    <div className={cn("flex h-full flex-col justify-center px-5 pb-2 pt-11", side === "before" ? "cw-compare-before bg-sheet-3" : "bg-sheet-2")}>
       {rows.map((r) => (
         <div className="reading !py-2" key={r.name}>
           <span className="name !text-[0.8125rem]">{r.name}</span>
@@ -26,7 +26,10 @@ export function ProgressCompare({ rows, s }: { rows: { name: string; before: num
       beforeLabel={s.before}
       afterLabel={s.after}
       handleLabel={s.compare}
-      frameClassName="h-[164px] rounded-[var(--r-tile)] shadow-[inset_0_0_0_1px_var(--rule-2)]"
+      // the frame takes whatever height its card has left (never less than its own), so a card stretched by a
+      // taller neighbour has no gap above the slider
+      className="flex-1"
+      frameClassName="min-h-[164px] flex-1 rounded-[var(--r-tile)] shadow-[inset_0_0_0_1px_var(--rule-2)]"
       caption={
         <span className="block pt-3 text-micro text-ink-3">
           {s.sample}

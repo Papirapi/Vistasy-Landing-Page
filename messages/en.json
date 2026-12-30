@@ -95,7 +95,7 @@
       "lede": "One daylight selfie gives you sixteen skin readings, a routine chosen by ingredient evidence, and a verdict on any product before you buy it. Never ranked by brand.",
       "side": {
         "title": "Never ranked by brand.",
-        "text": "One daylight selfie becomes sixteen skin readings. Free: your overall result, your top three concerns and the product check. Premium: every reading and your full routine."
+        "text": "One selfie. Sixteen skin readings. Your top three and the product check are free."
       },
       "note": "Start free, not a trial: your overall result and top three concerns. Your photo can be deleted right after it is scored.",
       "eyebrow": "Invite-only preview",
@@ -107,7 +107,8 @@
         "selfie": "Selfie",
         "product": "Product",
         "gate": "Hold still, checking light",
-        "shutter": "Take the photo"
+        "shutter": "Take the photo",
+        "tap": "Tap to scan"
       },
       "cards": {
         "check": "Check",
@@ -206,19 +207,19 @@
       "steps": {
         "selfie": {
           "title": "A selfie in daylight",
-          "text": "One photo in even daylight, checked for light, pose and focus before it is read. About 30\u00a0seconds."
+          "text": "Checked for light, pose and focus. About 30\u00a0seconds."
         },
         "readings": {
           "title": "Sixteen readings",
-          "text": "Sixteen concerns, each scored three times, so you can see how far to trust each one."
+          "text": "Each scored three times, so you know how far to trust it."
         },
         "routine": {
           "title": "A routine by evidence",
-          "text": "Products chosen for what their ingredients have been shown to do, at the dose your skin needs."
+          "text": "Chosen for what their ingredients do, at the dose your skin needs."
         },
         "check": {
           "title": "Any product, checked",
-          "text": "Barcode or label photo. Fits, neutral or caution, with reasons and conflicts against what you own."
+          "text": "Barcode or label photo: fits, neutral or caution, with the reason."
         }
       },
       "gate": {
@@ -256,12 +257,26 @@
     "independence": {
       "title": "Ranked by ingredients and evidence. Never by brand.",
       "intro": "Four rules keep every recommendation about your skin, and nothing else.",
-      "i1": "Ranking is never for sale. Brands cannot pay us and there are no ads. Some shop links may earn us a commission; it never decides what we recommend.",
-      "i2": "A store's catalogue is applied after ranking, only to show what is in stock. Staff cannot reorder results.",
-      "i3": "A caution, a conflict or an evidence grade cannot be removed or softened on request.",
+      "rules": {
+        "sale": {
+          "head": "Ranking is never for sale.",
+          "text": "Brands cannot pay us and there are no ads."
+        },
+        "stores": {
+          "head": "No store can reorder results.",
+          "text": "A store's catalogue is applied after ranking, only to show what is in stock. Staff cannot reorder results."
+        },
+        "cautions": {
+          "head": "No caution can be softened.",
+          "text": "A caution, a conflict or an evidence grade cannot be removed or softened on request."
+        },
+        "grades": {
+          "head": "Every ingredient is graded."
+        }
+      },
+      "disclosure": "Some shop links may earn us a commission; it never decides what we recommend.",
       "linkHow": "How we stay independent",
-      "linkMethod": "Methodology",
-      "i4": "Each ingredient is graded for each concern: A for randomised trials in people, B for smaller human studies, C for lab or anecdotal evidence."
+      "linkMethod": "Methodology"
     },
     "trust": {
       "title": "Your photo, your call.",
@@ -324,7 +339,6 @@
     "bento": {
       "title": "What one read gives you.",
       "evidence": {
-        "title": "Evidence, graded",
         "text": "Each ingredient is graded for each concern by the evidence behind it.",
         "a": "Randomised trials in people",
         "b": "Smaller human studies",
@@ -352,7 +366,8 @@
       "all": {
         "title": "All sixteen, from one selfie",
         "link": "See the full sample read",
-        "top": "Top three free"
+        "top": "Top three free",
+        "group": "Pick a reading"
       }
     },
     "highlight": {

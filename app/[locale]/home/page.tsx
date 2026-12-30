@@ -15,6 +15,8 @@ import { VerdictDemo, type CheckItem } from "@/components/home/verdict-demo";
 import LogoCloud from "@/components/home/logo-cloud";
 import { AskSarah } from "@/components/home/ask-sarah";
 import { ProgressCompare } from "@/components/home/progress-compare";
+import { ReadingExplorer } from "@/components/home/reading-explorer";
+import { More } from "@/components/more";
 import { FREE_READINGS, SAMPLE_READ } from "@/constants/sample-read";
 import { InviteForm } from "@/components/invite-form";
 import { Faq } from "@/components/faq";
@@ -59,18 +61,13 @@ const CHECKS = [
   { key: "c", img: "/products/barrier-repair-cream.jpg", kind: "neutral" },
 ] as const;
 
+// the four rules of the ranking, each a line that opens (section 4)
 const RULES = [
-  { key: "i1", icon: "i-prohibit" },
-  { key: "i2", icon: "i-shopping-bag" },
-  { key: "i3", icon: "i-seal-warning" },
-  { key: "i4", icon: "i-flask" },
+  { key: "sale", icon: "i-prohibit" },
+  { key: "stores", icon: "i-shopping-bag" },
+  { key: "cautions", icon: "i-seal-warning" },
+  { key: "grades", icon: "i-flask" },
 ] as const;
-
-// A rule reads as one strong line and its support: split after the first sentence or colon.
-function lead(text: string): [string, string] {
-  const m = text.match(/^(.+?[.:])\s(.+)$/);
-  return m ? [m[1].replace(/:$/, "."), m[2]] : [text, ""];
-}
 
 export default async function Home({ params }: Params) {
   const { locale } = await params;
@@ -84,6 +81,8 @@ export default async function Home({ params }: Params) {
   const concerns = CONCERNS.map((c) => ({ key: c.key, name: t(`sheet.concerns.${c.key}`), value: c.value, lo: c.lo, hi: c.hi }));
   // the readings after the four on the phone's cards
   const more = SAMPLE_READ.slice(CONCERNS.length).flatMap((r) => (r.value === null ? [] : [{ name: sample(`readings.${r.key}.name`), value: r.value }]));
+  // all sixteen for the card that lets a reader pick one: the sample page's own names and sentences
+  const explorer = SAMPLE_READ.map((r, i) => ({ key: r.key, name: sample(`readings.${r.key}.name`), value: r.value, what: sample(`readings.${r.key}.what`), uses: sample(`readings.${r.key}.uses`), free: i < FREE_READINGS }));
   const labels: Record<string, LabelData> = Object.fromEntries(
     CONCERNS.map((c) => {
       const p = (k: string) => t(`label.products.${c.key}.${k}`);
@@ -118,7 +117,7 @@ export default async function Home({ params }: Params) {
 
   const person = { src: "/hero-section/young-woman-taking-selfie.webp", alt: h("steps.selfie.imageAlt") };
   const phoneCheck = { img: CHECKS[0].img, name: checks[0].name, meta: checks[0].meta, title: checks[0].title, text: checks[0].text };
-  const phoneStrings = { selfie: t("hero.phone.selfie"), product: t("hero.phone.product"), gate: t("hero.phone.gate"), title: t("sheet.title"), meta: t("sheet.meta"), agree: t("sheet.agree"), shown: t("sheet.shown"), quality: t("sheet.quality"), shutter: t("hero.phone.shutter") };
+  const phoneStrings = { selfie: t("hero.phone.selfie"), product: t("hero.phone.product"), gate: t("hero.phone.gate"), title: t("sheet.title"), meta: t("sheet.meta"), agree: t("sheet.agree"), shown: t("sheet.shown"), quality: t("sheet.quality"), shutter: t("hero.phone.shutter"), tap: t("hero.phone.tap") };
 
   return (
     <>
@@ -234,7 +233,9 @@ export default async function Home({ params }: Params) {
         </HeroMotion>
       </div>
 
-      {/* 3. What one read gives you: a bento anchored by the live product check (Magic UI bento anatomy) */}
+      {/* 3. What one read gives you: four things to try, each a title and its demo (Magic UI bento anatomy). The
+          sentence that used to sit under a title is one tap away (components/more.tsx), so the section reads at a
+          glance and the demo is what the eye meets */}
       <section aria-labelledby="get-h" className="band" data-journey="" data-journey-size="0.86" data-journey-panel="1" data-journey-turn="">
         <div className="wrap lane-r relative py-[var(--space-section)]">
           <span className="lane-mark" data-lane="" aria-hidden="true" />
@@ -244,10 +245,11 @@ export default async function Home({ params }: Params) {
           </div>
           <Split id="get-h" text={t("bento.title")} className="text-display max-w-[15ch]" />
           <div className="bento mt-12 grid gap-5 md:mt-16 lg:grid-cols-12 lg:gap-6">
-            <div className="lg:col-span-7 lg:row-span-2" data-reveal="lift">
+            <div className="lg:col-span-7" data-reveal="lift">
               <article className="s2 lift flex h-full flex-col p-6 sm:p-8">
-                <h3 className="text-headline max-w-[15ch]">{t("check.title")}</h3>
-                <p className="mt-3 max-w-[44ch] text-ink-2">{t("check.text")}</p>
+                <More title={t("check.title")} titleClassName="text-headline max-w-[15ch]">
+                  <p>{t("check.text")}</p>
+                </More>
                 <div className="mt-auto pt-8">
                   <VerdictDemo items={checks} group={t("check.group")} how={t("check.how")} bare />
                 </div>
@@ -255,22 +257,13 @@ export default async function Home({ params }: Params) {
             </div>
             <div className="lg:col-span-5" data-reveal="lift">
               <article className="s1 lift flex h-full flex-col p-6 sm:p-8">
-                <Icon name="i-flask" className="ico h-6 w-6 text-ink-2" />
-                <h3 className="text-title mt-5">{t("bento.evidence.title")}</h3>
-                <p className="mt-2 text-small text-ink-2">{t("bento.evidence.text")}</p>
-                <ul className="mt-auto flex flex-col gap-2.5 pt-6">
-                  {(["a", "b", "c"] as const).map((g) => (
-                    <li key={g} className="flex items-center gap-3">
-                      <span className="grade" aria-hidden="true">
-                        {g.toUpperCase()}
-                      </span>
-                      <span className="text-small">
-                        <span className="sr-only">{g.toUpperCase()}: </span>
-                        {t(`bento.evidence.${g}`)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <Icon name="i-chat-teardrop-text" className="ico h-6 w-6 text-ink-2" />
+                <More className="mt-5" title={t("bento.sarah.title")} titleClassName="text-title max-w-[22ch]">
+                  <p className="text-small">{d("rows.sarah.text")}</p>
+                </More>
+                <div className="mt-auto pt-6">
+                  <AskSarah items={(["score", "why", "future"] as const).map((k) => ({ q: t(`bento.sarah.ask.${k}.q`), a: t(`bento.sarah.ask.${k}.a`) }))} group={t("hero.cards.ask")} note={t("bento.sarah.sample")} />
+                </div>
               </article>
             </div>
             <div className="lg:col-span-5" data-reveal="lift">
@@ -279,9 +272,10 @@ export default async function Home({ params }: Params) {
                   <Icon name="i-chart-line" className="ico h-6 w-6 text-ink-2" />
                   <span className="v-tag">{h("steps.progress.premium")}</span>
                 </div>
-                <h3 className="text-title mt-5">{h("steps.progress.title")}</h3>
-                <p className="mt-2 text-small text-ink-2">{h("steps.progress.text")}</p>
-                <div className="mt-auto pt-6">
+                <More className="mt-5" title={h("steps.progress.title")} titleClassName="text-title">
+                  <p className="text-small">{h("steps.progress.text")}</p>
+                </More>
+                <div className="flex flex-1 flex-col pt-6">
                   <ProgressCompare
                     rows={[
                       { name: concerns[0].name, before: 51, after: 41 },
@@ -292,26 +286,17 @@ export default async function Home({ params }: Params) {
                 </div>
               </article>
             </div>
-            <div className="lg:col-span-12" data-reveal="lift">
-              <article className="all-card s2 lift p-6 sm:p-8">
+            <div className="lg:col-span-7" data-reveal="lift">
+              <article className="all-card s2 lift flex h-full flex-col p-6 sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
                   <h3 className="text-headline max-w-[18ch]">{t("bento.all.title")}</h3>
                   <span className="v-tag cross">{t("bento.all.top")}</span>
                 </div>
-                <ul className="all-reads mt-8" data-meters="">
-                  {SAMPLE_READ.map((r, i) => (
-                    <li key={r.key} data-free={i < FREE_READINGS ? "" : undefined}>
-                      <span className="block text-[0.8125rem] font-medium">{sample(`readings.${r.key}.name`)}</span>
-                      <span className="mt-1.5 flex items-center gap-2.5">
-                        <span className="meter !h-1.5 flex-1" style={{ "--v": (r.value ?? 0) / 100 } as React.CSSProperties}>
-                          {r.value !== null && <i />}
-                        </span>
-                        <span className={r.value === null ? "text-micro text-ink-3" : "w-[2ch] text-right font-mono text-small font-medium"}>{r.value ?? sample("unread")}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <ReadingExplorer
+                  items={explorer}
+                  s={{ group: t("bento.all.group"), of100: t("sheet.of100"), unread: sample("unread"), unreadText: sample("unreadText"), uses: sample("uses"), free: sample("free"), premium: sample("premium") }}
+                />
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6">
                   <Link href="/sample-read" className="link-arrow">
                     <span>{t("bento.all.link")}</span>
                     <Icon name="i-arrow-right" />
@@ -320,47 +305,19 @@ export default async function Home({ params }: Params) {
                 </div>
               </article>
             </div>
-            <div className="lg:col-span-5" data-reveal="lift">
-              <article className="s1 lift flex h-full flex-col p-6 sm:p-8">
-                <Icon name="i-chat-teardrop-text" className="ico h-6 w-6 text-ink-2" />
-                <h3 className="text-title mt-5 max-w-[22ch]">{t("bento.sarah.title")}</h3>
-                <p className="mt-2 text-small text-ink-2">{d("rows.sarah.text")}</p>
-                <div className="mt-auto pt-6">
-                  <AskSarah items={(["score", "why", "future"] as const).map((k) => ({ q: t(`bento.sarah.ask.${k}.q`), a: t(`bento.sarah.ask.${k}.a`) }))} group={t("hero.cards.ask")} note={t("bento.sarah.sample")} />
-                </div>
-              </article>
-            </div>
-            <div className="lg:col-span-7" data-reveal="lift">
-              <article className="s1 lift flex h-full flex-col p-6 sm:p-8">
-                <h3 className="text-headline max-w-[14ch]">
-                  <HighlightPhrase text={t("trust.title")} phrase={t("highlight.trust")} isView />
-                </h3>
-                <p className="mt-3 max-w-[44ch] text-ink-2">{t("trust.note")}</p>
-                <ul className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                  {TRUST.map((it) => (
-                    <li key={it.key} className="flex gap-3">
-                      <Icon name={it.icon} className="ico mt-0.5 h-5 w-5 text-ink-2" />
-                      <p className="text-small text-ink-2">{t(`trust.${it.key}`)}</p>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/your-data" className="link-arrow mt-auto self-start pt-7">
-                  <span>{t("dataLink")}</span>
-                  <Icon name="i-arrow-right" />
-                </Link>
-              </article>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Independence: the promise reads in with the scroll, then the rules stack as cards */}
+      {/* 4. Independence: the promise reads in with the scroll, then the four rules on one sheet. Each is a line
+          that opens onto its detail; the commission disclosure stays in view under them, and what happens to the
+          photo opens from the sheet below (it used to be a card of four sentences in section 3) */}
       <section aria-labelledby="ind-h" data-journey="" data-journey-size="0.96" data-journey-panel="2" data-journey-turn="">
         <div className="wrap lane-r relative py-[var(--space-section)]">
           <span className="lane-mark" data-lane="" aria-hidden="true" />
           <Split id="ind-h" text={t("independence.title")} className="text-display max-w-[19ch]" scrub />
           <div className="lane-1col mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
-            <div data-stack-aside="" className="lg:self-start">
+            <div className="lg:self-start">
               {/* Smooth UI scroll reveal paragraph (craftwork.design): the intro reads in word by word */}
               <ScrollRevealParagraph paragraph={t("independence.intro")} className="lede" />
               <div className="mt-6 flex flex-col items-start gap-1">
@@ -374,22 +331,71 @@ export default async function Home({ params }: Params) {
                 </a>
               </div>
             </div>
-            <div data-stack="" className="stack">
-              {RULES.map((r) => {
-                const [first, rest] = lead(t(`independence.${r.key}`));
-                return (
-                  <article key={r.key} className="stack-card s2 flex min-h-[220px] flex-col justify-between gap-10 p-7 sm:p-9">
-                    <Icon name={r.icon} className="ico h-7 w-7 text-ink-2" />
-                    <div>
-                      <p className="text-headline max-w-[22ch]">
+            <div>
+              <div className="rules s2" data-reveal="lift">
+                {RULES.map((r) => (
+                  <More
+                    key={r.key}
+                    titleClassName="rule-head text-headline"
+                    title={
+                      <>
+                        <Icon name={r.icon} className="ico" />
                         {/* Magic UI highlighter (craftwork.design): the promise is marked as it arrives */}
-                        <HighlightPhrase text={first} phrase={r.key === "i1" ? t("highlight.rule") : ""} isView />
-                      </p>
-                      {rest && <p className="mt-3 max-w-[52ch] text-ink-2">{rest}</p>}
-                    </div>
-                  </article>
-                );
-              })}
+                        <span>{r.key === "sale" ? <HighlightPhrase text={t("independence.rules.sale.head")} phrase={t("highlight.rule")} isView /> : t(`independence.rules.${r.key}.head`)}</span>
+                      </>
+                    }
+                  >
+                    {r.key === "grades" ? (
+                      <>
+                        <p>{t("bento.evidence.text")}</p>
+                        <ul className="mt-4 flex flex-col gap-2.5">
+                          {(["a", "b", "c"] as const).map((g) => (
+                            <li key={g} className="flex items-center gap-3">
+                              <span className="grade" aria-hidden="true">
+                                {g.toUpperCase()}
+                              </span>
+                              <span className="text-small">
+                                <span className="sr-only">{g.toUpperCase()}: </span>
+                                {t(`bento.evidence.${g}`)}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : (
+                      <p>{t(`independence.rules.${r.key}.text`)}</p>
+                    )}
+                  </More>
+                ))}
+                <p className="rules-note">{t("independence.disclosure")}</p>
+              </div>
+              <div className="rules s1 mt-5" data-reveal="lift">
+                <More
+                  titleClassName="rule-head text-headline"
+                  title={
+                    <>
+                      <Icon name="i-shield-check" className="ico" />
+                      <span>
+                        <HighlightPhrase text={t("trust.title")} phrase={t("highlight.trust")} isView />
+                      </span>
+                    </>
+                  }
+                >
+                  <p>{t("trust.note")}</p>
+                  <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                    {TRUST.map((it) => (
+                      <li key={it.key} className="flex gap-3">
+                        <Icon name={it.icon} className="ico mt-0.5 h-5 w-5 text-ink-2" />
+                        <p className="text-small text-ink-2">{t(`trust.${it.key}`)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/your-data" className="link-arrow mt-3">
+                    <span>{t("dataLink")}</span>
+                    <Icon name="i-arrow-right" />
+                  </Link>
+                </More>
+              </div>
             </div>
           </div>
         </div>
