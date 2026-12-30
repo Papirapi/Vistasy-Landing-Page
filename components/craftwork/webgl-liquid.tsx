@@ -2,7 +2,8 @@
 // WebGL Liquid, from craftwork.design/components/componentry/webgl-liquid
 // Source: componentry by Harsh Jadhav (github.com/harshjdhv/componentry), MIT licence. The shader and the
 // render loop are the original. Ported changes: imports, no default copy, no dark overlays (VISTASY is a
-// light page), one still frame under reduced motion, and the loop rests while the canvas is off screen.
+// light page), one still frame under reduced motion, the loop rests while the canvas is off screen, and nothing
+// is created until the panel is within a screen of the reader (a WebGL context costs a phone a long task on load).
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Component, type ErrorInfo, type ReactNode } from "react";
@@ -184,6 +185,19 @@ export function WebGLLiquid({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [hasWebGLError, setHasWebGLError] = useState(false);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setNear(true);
+      io.disconnect();
+    }, { rootMargin: "100% 0px" });
+    io.observe(host);
+    return () => io.disconnect();
+  }, []);
 
   const settings = useMemo(
     () => ({
@@ -215,7 +229,7 @@ export function WebGLLiquid({
   );
 
   useEffect(() => {
-    if (hasWebGLError) {
+    if (hasWebGLError || !near) {
       return;
     }
 
@@ -383,7 +397,7 @@ export function WebGLLiquid({
       setHasWebGLError(true);
       return;
     }
-  }, [hasWebGLError, settings]);
+  }, [hasWebGLError, near, settings]);
 
   const fallbackContent = (
     <div

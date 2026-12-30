@@ -2,10 +2,10 @@
 // Radar sweep, from craftwork.design/components/amicro/radar-sweep
 // Source: amicro by Syed Subhan Uddin (github.com/Subhan-code/Amicro--Micro-transitions-), MIT licence.
 // Same anatomy: a round dial with two concentric rings, a centre dot and a conic sweep turning once every
-// 1.8s. Ported changes: framer-motion → motion/react; zinc → VISTASY ink (light), white (dark) and a third
+// 1.8s. Ported changes: the turn is CSS (off the main thread; framer-motion set it from script on every
+// frame); zinc → VISTASY ink (light), white (dark) and a third
 // "accent" theme with a violet sweep for use over a photo; `size` (any CSS length, the rings scale with
 // it); `active` pauses the turn (off screen) and reduced motion holds the sweep still.
-import { m, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 type RadarTheme = "light" | "dark" | "accent";
@@ -24,8 +24,6 @@ const EDGE: Record<RadarTheme, { outer: string; ring: string; dot: string }> = {
 };
 
 export const RadarSweep = ({ theme = "light", size = "3rem", active = true, className }: { theme?: RadarTheme; size?: string; active?: boolean; className?: string }) => {
-  const reduce = useReducedMotion();
-  const turning = active && !reduce;
   const e = EDGE[theme];
   return (
     <div aria-hidden="true" className={cn("relative flex aspect-square items-center justify-center overflow-hidden rounded-full border", e.outer, className)} style={{ height: size }}>
@@ -37,12 +35,9 @@ export const RadarSweep = ({ theme = "light", size = "3rem", active = true, clas
       <div className={cn("absolute size-1.5 rounded-full", e.dot)} />
 
       {/* Sweep hand */}
-      <m.div
-        className="absolute inset-0 origin-center"
+      <div
+        className={cn("absolute inset-0 origin-center animate-[spin_1.8s_linear_infinite] motion-reduce:animate-none", !active && "[animation-play-state:paused]")}
         style={{ background: SWEEP[theme] }}
-        initial={false}
-        animate={{ rotate: turning ? 360 : 0 }}
-        transition={turning ? { duration: 1.8, repeat: Infinity, ease: "linear" } : { duration: 0 }}
       />
     </div>
   );

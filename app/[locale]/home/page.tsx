@@ -422,7 +422,7 @@ export default async function Home({ params }: Params) {
             <span className="stage-plane how-close-plane" />
             {/* componentry WebGL Liquid (craftwork.design) as the living ground of the closing invite */}
             <div className="close-grid s3 relative isolate grid gap-10 overflow-hidden p-7 sm:p-10 md:p-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-16">
-              <WebGLLiquid className="!absolute inset-0 -z-10 h-full opacity-70" colorDeep="#d9d2ff" colorMid="#f1eeff" colorHighlight="#ffffff" speed={0.5} grain={0.02} contrast={1} opacity={1} />
+              <WebGLLiquid className="!absolute inset-0 -z-10 h-full opacity-70 dark:opacity-10" colorDeep="#d9d2ff" colorMid="#f1eeff" colorHighlight="#ffffff" speed={0.5} grain={0.02} contrast={1} opacity={1} />
               <div className="close-text">
                 <Split id="close-h" text={t("close.title")} className="text-display max-w-[12ch]" />
                 <p className="lede mt-5 max-w-[30rem]">{t("close.text")}</p>
